@@ -1,0 +1,216 @@
+{
+  "cases": [
+    {
+      "id": "V01",
+      "expected": "valido",
+      "observed": "valido",
+      "ms": 1.321,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [],
+      "sqlite": true
+    },
+    {
+      "id": "V02",
+      "expected": "valido",
+      "observed": "valido",
+      "ms": 0.53,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO PREVENTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [],
+      "sqlite": true
+    },
+    {
+      "id": "V03",
+      "expected": "valido",
+      "observed": "valido",
+      "ms": 0.256,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD BAJA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [],
+      "sqlite": true
+    },
+    {
+      "id": "V04",
+      "expected": "valido",
+      "observed": "valido",
+      "ms": 0.243,
+      "input": "OT {\n EQUIPO EQ-MON-001\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-001\n}",
+      "errors": [],
+      "sqlite": true
+    },
+    {
+      "id": "V05",
+      "expected": "valido",
+      "observed": "valido",
+      "ms": 0.353,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2024-02-29\n TECNICO TEC-014\n}",
+      "errors": [],
+      "sqlite": true
+    },
+    {
+      "id": "L01",
+      "expected": "lexico",
+      "observed": "lexico",
+      "ms": 0.114,
+      "input": "OT {\n EQUIPO EQ-VE1-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [
+        "Léxico: símbolo o lexema no reconocido en línea 2, columna 9."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "L02",
+      "expected": "lexico",
+      "observed": "lexico",
+      "ms": 0.087,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD URGENTE\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [
+        "Léxico: símbolo o lexema no reconocido en línea 4, columna 12."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "L03",
+      "expected": "lexico",
+      "observed": "lexico",
+      "ms": 0.078,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO OTRO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [
+        "Léxico: símbolo o lexema no reconocido en línea 3, columna 7."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "L04",
+      "expected": "lexico",
+      "observed": "lexico",
+      "ms": 0.082,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION AJUSTAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [
+        "Léxico: símbolo o lexema no reconocido en línea 5, columna 9."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "L05",
+      "expected": "lexico",
+      "observed": "lexico",
+      "ms": 0.127,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-14\n}",
+      "errors": [
+        "Léxico: símbolo o lexema no reconocido en línea 7, columna 10."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "L06",
+      "expected": "lexico",
+      "observed": "lexico",
+      "ms": 0.082,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 29/10/2026\n TECNICO TEC-014\n}",
+      "errors": [
+        "Léxico: símbolo o lexema no reconocido en línea 6, columna 8."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "S01",
+      "expected": "sintactico",
+      "observed": "sintactico",
+      "ms": 0.211,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n\n}",
+      "errors": [
+        "Sintáctico: línea 8, columna 1; se esperaba KW_TECNICO."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "S02",
+      "expected": "sintactico",
+      "observed": "sintactico",
+      "ms": 0.128,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n ACCION CALIBRAR\n PRIORIDAD ALTA\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [
+        "Sintáctico: línea 4, columna 2; se esperaba KW_PRIORIDAD."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "S03",
+      "expected": "sintactico",
+      "observed": "sintactico",
+      "ms": 0.155,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n",
+      "errors": [
+        "Sintáctico: línea 7, columna 10; se esperaba RBRACE."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "S04",
+      "expected": "sintactico",
+      "observed": "sintactico",
+      "ms": 0.155,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n} OT",
+      "errors": [
+        "Sintáctico: línea 8, columna 3; se esperaba $END."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "S05",
+      "expected": "sintactico",
+      "observed": "sintactico",
+      "ms": 0.115,
+      "input": "OT {\n EQUIPO EQ-VEN-023 EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [
+        "Sintáctico: línea 2, columna 20; se esperaba KW_TIPO."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "M01",
+      "expected": "semantico",
+      "observed": "semantico",
+      "ms": 0.192,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-02-30\n TECNICO TEC-014\n}",
+      "errors": [
+        "Semántico: fecha inexistente."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "M02",
+      "expected": "semantico",
+      "observed": "semantico",
+      "ms": 0.249,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-13-01\n TECNICO TEC-014\n}",
+      "errors": [
+        "Semántico: fecha inexistente."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "M03",
+      "expected": "semantico",
+      "observed": "semantico",
+      "ms": 0.192,
+      "input": "OT {\n EQUIPO EQ-XYZ-999\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "errors": [
+        "Semántico: equipo no registrado en catálogo simulado."
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "M04",
+      "expected": "semantico",
+      "observed": "semantico",
+      "ms": 0.188,
+      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-999\n}",
+      "errors": [
+        "Semántico: técnico no registrado en catálogo simulado."
+      ],
+      "sqlite": false
+    }
+  ],
+  "large_ms": 14.477,
+  "large_stage": "valido"
+}
