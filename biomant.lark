@@ -1,23 +1,62 @@
-orden: KW_OT LBRACE equipo tipo prioridad accion fecha tecnico RBRACE
+orden: KW_OT LBRACE codigo_orden solicitud servicio ubicacion reportante fecha_reporte hora_reporte equipo falla momento_falla estado_equipo alarma? contacto tipo prioridad accion fecha hora tecnico RBRACE
+
+codigo_orden: KW_CODIGO_ORDEN ID_ORDEN
+solicitud: KW_SOLICITUD ID_SOLICITUD
+servicio: KW_SERVICIO SERVICIO_VAL
+ubicacion: KW_UBICACION TEXTO
+reportante: KW_REPORTANTE ID_REPORTANTE
+fecha_reporte: KW_FECHA_REPORTE FECHA_VAL
+hora_reporte: KW_HORA_REPORTE HORA_VAL
 equipo: KW_EQUIPO ID_EQUIPO
+falla: KW_FALLA TEXTO
+momento_falla: KW_MOMENTO_FALLA TEXTO
+estado_equipo: KW_ESTADO_EQUIPO ESTADO_EQUIPO_VAL
+alarma: KW_ALARMA TEXTO
+contacto: KW_CONTACTO CONTACTO_VAL
 tipo: KW_TIPO TIPO_VAL
 prioridad: KW_PRIORIDAD PRIORIDAD_VAL
 accion: KW_ACCION ACCION_VAL
 fecha: KW_FECHA FECHA_VAL
+hora: KW_HORA HORA_VAL
 tecnico: KW_TECNICO ID_TECNICO
-KW_OT: /OT(?=[ \t\r\n{}]|$)/
-KW_EQUIPO: /EQUIPO(?=[ \t\r\n{}]|$)/
-KW_TIPO: /TIPO(?=[ \t\r\n{}]|$)/
-KW_PRIORIDAD: /PRIORIDAD(?=[ \t\r\n{}]|$)/
-KW_ACCION: /ACCION(?=[ \t\r\n{}]|$)/
-KW_FECHA: /FECHA(?=[ \t\r\n{}]|$)/
-KW_TECNICO: /TECNICO(?=[ \t\r\n{}]|$)/
+
+KW_OT.2: /OT(?=[ \t\r\n{}]|$)/
+KW_CODIGO_ORDEN.2: /CODIGO_ORDEN(?=[ \t\r\n{}]|$)/
+KW_SOLICITUD.2: /SOLICITUD(?=[ \t\r\n{}]|$)/
+KW_SERVICIO.2: /SERVICIO(?=[ \t\r\n{}]|$)/
+KW_UBICACION.2: /UBICACION(?=[ \t\r\n{}]|$)/
+KW_REPORTANTE.2: /REPORTANTE(?=[ \t\r\n{}]|$)/
+KW_FECHA_REPORTE.2: /FECHA_REPORTE(?=[ \t\r\n{}]|$)/
+KW_HORA_REPORTE.2: /HORA_REPORTE(?=[ \t\r\n{}]|$)/
+KW_EQUIPO.2: /EQUIPO(?=[ \t\r\n{}]|$)/
+KW_FALLA.2: /FALLA(?=[ \t\r\n{}]|$)/
+KW_MOMENTO_FALLA.2: /MOMENTO_FALLA(?=[ \t\r\n{}]|$)/
+KW_ESTADO_EQUIPO.2: /ESTADO_EQUIPO(?=[ \t\r\n{}]|$)/
+KW_ALARMA.2: /ALARMA(?=[ \t\r\n{}]|$)/
+KW_CONTACTO.2: /CONTACTO(?=[ \t\r\n{}]|$)/
+KW_TIPO.2: /TIPO(?=[ \t\r\n{}]|$)/
+KW_PRIORIDAD.2: /PRIORIDAD(?=[ \t\r\n{}]|$)/
+KW_ACCION.2: /ACCION(?=[ \t\r\n{}]|$)/
+KW_FECHA.2: /FECHA(?=[ \t\r\n{}]|$)/
+KW_HORA.2: /HORA(?=[ \t\r\n{}]|$)/
+KW_TECNICO.2: /TECNICO(?=[ \t\r\n{}]|$)/
+
 LBRACE: "{"
 RBRACE: "}"
-ID_EQUIPO: /EQ-[A-Z]{3}-[0-9]{3}(?=[ \t\r\n{}]|$)/
-TIPO_VAL: /(?:PREVENTIVO|CORRECTIVO)(?=[ \t\r\n{}]|$)/
-PRIORIDAD_VAL: /(?:BAJA|MEDIA|ALTA|CRITICA)(?=[ \t\r\n{}]|$)/
-ACCION_VAL: /(?:INSPECCIONAR|LIMPIAR|CALIBRAR|REPARAR|REEMPLAZAR)(?=[ \t\r\n{}]|$)/
-FECHA_VAL: /[0-9]{4}-[0-9]{2}-[0-9]{2}(?=[ \t\r\n{}]|$)/
-ID_TECNICO: /TEC-[0-9]{3}(?=[ \t\r\n{}]|$)/
+
+ID_ORDEN.1: /OT-[0-9]{4}-[0-9]{4}(?=[ \t\r\n{}]|$)/
+ID_SOLICITUD.1: /SOL-[0-9]{4}-[0-9]{4}(?=[ \t\r\n{}]|$)/
+ID_REPORTANTE.1: /PER-[0-9]{3}(?=[ \t\r\n{}]|$)/
+ID_EQUIPO.1: /EQ-[A-Z]{3}-[0-9]{3}(?=[ \t\r\n{}]|$)/
+ID_TECNICO.1: /TEC-[0-9]{3}(?=[ \t\r\n{}]|$)/
+FECHA_VAL.1: /[0-9]{4}-[0-9]{2}-[0-9]{2}(?=[ \t\r\n{}]|$)/
+HORA_VAL.1: /[0-9]{2}:[0-9]{2}(?=[ \t\r\n{}]|$)/
+ESTADO_EQUIPO_VAL.1: /(?:NO_DISPONIBLE|OPERATIVO_CON_FALLA|FUERA_DE_SERVICIO|RESTRINGIDO)(?=[ \t\r\n{}]|$)/
+TIPO_VAL.1: /(?:PREVENTIVO|CORRECTIVO)(?=[ \t\r\n{}]|$)/
+PRIORIDAD_VAL.1: /(?:BAJA|MEDIA|ALTA|CRITICA)(?=[ \t\r\n{}]|$)/
+ACCION_VAL.1: /(?:INSPECCIONAR|LIMPIAR|CALIBRAR|REPARAR|REEMPLAZAR)(?=[ \t\r\n{}]|$)/
+CONTACTO_VAL.1: /[0-9]{3,9}(?=[ \t\r\n{}]|$)/
+TEXTO.1: /" *[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9,.:;\-\/()][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ,.:;\-\/()]*"(?=[ \t\r\n{}]|$)/
+SERVICIO_VAL.1: /(?:UCI_ADULTOS|UCI_PEDIATRICA|EMERGENCIA|HOSPITALIZACION|CENTRO_QUIRURGICO|CUIDADOS_INTENSIVOS|NEONATOLOGIA|IMAGENOLOGIA|LABORATORIO)(?=[ \t\r\n{}]|$)/
+
 %ignore /[ \t\r\n]+/

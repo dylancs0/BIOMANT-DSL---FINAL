@@ -1,58 +1,73 @@
 {
+  "total_cases": 22,
   "cases": [
     {
       "id": "V01",
       "expected": "valido",
       "observed": "valido",
-      "ms": 1.321,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 1.988,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
+      "error_details": [],
       "sqlite": true
     },
     {
       "id": "V02",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.53,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO PREVENTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.675,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  ALARMA \"E-17\"\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
+      "error_details": [],
       "sqlite": true
     },
     {
       "id": "V03",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.256,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD BAJA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.673,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO PREVENTIVO\n  PRIORIDAD BAJA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
+      "error_details": [],
       "sqlite": true
     },
     {
       "id": "V04",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.243,
-      "input": "OT {\n EQUIPO EQ-MON-001\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-001\n}",
+      "ms": 0.614,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-MON-001\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 09:35\n  TECNICO TEC-001\n}",
       "errors": [],
+      "error_details": [],
       "sqlite": true
     },
     {
       "id": "V05",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.353,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2024-02-29\n TECNICO TEC-014\n}",
+      "ms": 0.61,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2024-02-29\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2024-02-29\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
+      "error_details": [],
       "sqlite": true
     },
     {
       "id": "L01",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.114,
-      "input": "OT {\n EQUIPO EQ-VE1-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.202,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-26-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Léxico: símbolo o lexema no reconocido en línea 2, columna 9."
+        "Léxico (SOLICITUD): Lexema o carácter no reconocido \"SOL-26-0042\" en línea 3, columna 13; se esperaba un valor válido para SOLICITUD."
+      ],
+      "error_details": [
+        {
+          "phase": "Léxico",
+          "field": "SOLICITUD",
+          "cause": "Lexema o carácter no reconocido \"SOL-26-0042\" en línea 3, columna 13; se esperaba un valor válido para SOLICITUD.",
+          "line": 3,
+          "column": 13
+        }
       ],
       "sqlite": false
     },
@@ -60,10 +75,19 @@
       "id": "L02",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.087,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD URGENTE\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.114,
+      "input": "OT {\n  CODIGO_ORDEN OT-26-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Léxico: símbolo o lexema no reconocido en línea 4, columna 12."
+        "Léxico (CODIGO_ORDEN): Lexema o carácter no reconocido \"OT-26-0081\" en línea 2, columna 16; se esperaba un valor válido para CODIGO_ORDEN."
+      ],
+      "error_details": [
+        {
+          "phase": "Léxico",
+          "field": "CODIGO_ORDEN",
+          "cause": "Lexema o carácter no reconocido \"OT-26-0081\" en línea 2, columna 16; se esperaba un valor válido para CODIGO_ORDEN.",
+          "line": 2,
+          "column": 16
+        }
       ],
       "sqlite": false
     },
@@ -71,10 +95,19 @@
       "id": "L03",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.078,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO OTRO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.137,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VE1-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Léxico: símbolo o lexema no reconocido en línea 3, columna 7."
+        "Léxico (EQUIPO): Lexema o carácter no reconocido \"EQ-VE1-023\" en línea 9, columna 10; se esperaba un valor válido para EQUIPO."
+      ],
+      "error_details": [
+        {
+          "phase": "Léxico",
+          "field": "EQUIPO",
+          "cause": "Lexema o carácter no reconocido \"EQ-VE1-023\" en línea 9, columna 10; se esperaba un valor válido para EQUIPO.",
+          "line": 9,
+          "column": 10
+        }
       ],
       "sqlite": false
     },
@@ -82,10 +115,19 @@
       "id": "L04",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.082,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION AJUSTAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.173,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD URGENTE\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Léxico: símbolo o lexema no reconocido en línea 5, columna 9."
+        "Léxico (PRIORIDAD): Lexema o carácter no reconocido \"URGENTE\" en línea 15, columna 13; se esperaba un valor válido para PRIORIDAD."
+      ],
+      "error_details": [
+        {
+          "phase": "Léxico",
+          "field": "PRIORIDAD",
+          "cause": "Lexema o carácter no reconocido \"URGENTE\" en línea 15, columna 13; se esperaba un valor válido para PRIORIDAD.",
+          "line": 15,
+          "column": 13
+        }
       ],
       "sqlite": false
     },
@@ -93,10 +135,19 @@
       "id": "L05",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.127,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-14\n}",
+      "ms": 0.199,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-14\n}",
       "errors": [
-        "Léxico: símbolo o lexema no reconocido en línea 7, columna 10."
+        "Léxico (TECNICO): Lexema o carácter no reconocido \"TEC-14\" en línea 19, columna 11; se esperaba un valor válido para TECNICO."
+      ],
+      "error_details": [
+        {
+          "phase": "Léxico",
+          "field": "TECNICO",
+          "cause": "Lexema o carácter no reconocido \"TEC-14\" en línea 19, columna 11; se esperaba un valor válido para TECNICO.",
+          "line": 19,
+          "column": 11
+        }
       ],
       "sqlite": false
     },
@@ -104,10 +155,19 @@
       "id": "L06",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.082,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 29/10/2026\n TECNICO TEC-014\n}",
+      "ms": 0.183,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"Error @ símbolo\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Léxico: símbolo o lexema no reconocido en línea 6, columna 8."
+        "Léxico (FALLA): Lexema o carácter no reconocido \"\"Error @ símbolo\"\" en línea 10, columna 9; se esperaba un valor válido para FALLA."
+      ],
+      "error_details": [
+        {
+          "phase": "Léxico",
+          "field": "FALLA",
+          "cause": "Lexema o carácter no reconocido \"\"Error @ símbolo\"\" en línea 10, columna 9; se esperaba un valor válido para FALLA.",
+          "line": 10,
+          "column": 9
+        }
       ],
       "sqlite": false
     },
@@ -115,10 +175,19 @@
       "id": "S01",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.211,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n\n}",
+      "ms": 0.454,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Sintáctico: línea 8, columna 1; se esperaba KW_TECNICO."
+        "Sintáctico (FALLA): Falta el campo obligatorio FALLA o aparece fuera de orden antes de MOMENTO_FALLA (línea 10, columna 3)."
+      ],
+      "error_details": [
+        {
+          "phase": "Sintáctico",
+          "field": "FALLA",
+          "cause": "Falta el campo obligatorio FALLA o aparece fuera de orden antes de MOMENTO_FALLA (línea 10, columna 3).",
+          "line": 10,
+          "column": 3
+        }
       ],
       "sqlite": false
     },
@@ -126,10 +195,19 @@
       "id": "S02",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.128,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n ACCION CALIBRAR\n PRIORIDAD ALTA\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.4,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  ACCION INSPECCIONAR\n  PRIORIDAD ALTA\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Sintáctico: línea 4, columna 2; se esperaba KW_PRIORIDAD."
+        "Sintáctico (PRIORIDAD): Falta el campo obligatorio PRIORIDAD o aparece fuera de orden antes de ACCION (línea 15, columna 3)."
+      ],
+      "error_details": [
+        {
+          "phase": "Sintáctico",
+          "field": "PRIORIDAD",
+          "cause": "Falta el campo obligatorio PRIORIDAD o aparece fuera de orden antes de ACCION (línea 15, columna 3).",
+          "line": 15,
+          "column": 3
+        }
       ],
       "sqlite": false
     },
@@ -137,10 +215,19 @@
       "id": "S03",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.155,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n",
+      "ms": 0.305,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Sintáctico: línea 7, columna 10; se esperaba RBRACE."
+        "Sintáctico (EQUIPO): El campo EQUIPO está duplicado o fuera de orden en línea 10, columna 3; se esperaba FALLA."
+      ],
+      "error_details": [
+        {
+          "phase": "Sintáctico",
+          "field": "EQUIPO",
+          "cause": "El campo EQUIPO está duplicado o fuera de orden en línea 10, columna 3; se esperaba FALLA.",
+          "line": 10,
+          "column": 3
+        }
       ],
       "sqlite": false
     },
@@ -148,10 +235,19 @@
       "id": "S04",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.155,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n} OT",
+      "ms": 0.384,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n",
       "errors": [
-        "Sintáctico: línea 8, columna 3; se esperaba $END."
+        "Sintáctico (Orden (})): Entrada incompleta en línea 19, columna 11; se esperaba Llave de cierre }."
+      ],
+      "error_details": [
+        {
+          "phase": "Sintáctico",
+          "field": "Orden (})",
+          "cause": "Entrada incompleta en línea 19, columna 11; se esperaba Llave de cierre }.",
+          "line": 19,
+          "column": 11
+        }
       ],
       "sqlite": false
     },
@@ -159,10 +255,19 @@
       "id": "S05",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.115,
-      "input": "OT {\n EQUIPO EQ-VEN-023 EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.426,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n} OT",
       "errors": [
-        "Sintáctico: línea 2, columna 20; se esperaba KW_TIPO."
+        "Sintáctico (OT): Falta o es inválido el valor de OT en línea 20, columna 3; se esperaba Fin de la orden y se encontró \"OT\"."
+      ],
+      "error_details": [
+        {
+          "phase": "Sintáctico",
+          "field": "OT",
+          "cause": "Falta o es inválido el valor de OT en línea 20, columna 3; se esperaba Fin de la orden y se encontró \"OT\".",
+          "line": 20,
+          "column": 3
+        }
       ],
       "sqlite": false
     },
@@ -170,10 +275,19 @@
       "id": "M01",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.192,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-02-30\n TECNICO TEC-014\n}",
+      "ms": 0.559,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 09:20\n  TECNICO TEC-014\n}",
       "errors": [
-        "Semántico: fecha inexistente."
+        "Semántico (FECHA / HORA): La fecha y hora de la orden (2026-11-26 09:20) es anterior al reporte (2026-11-26 09:35)."
+      ],
+      "error_details": [
+        {
+          "phase": "Semántico",
+          "field": "FECHA / HORA",
+          "cause": "La fecha y hora de la orden (2026-11-26 09:20) es anterior al reporte (2026-11-26 09:35).",
+          "line": null,
+          "column": null
+        }
       ],
       "sqlite": false
     },
@@ -181,10 +295,19 @@
       "id": "M02",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.249,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-13-01\n TECNICO TEC-014\n}",
+      "ms": 0.577,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-02-30\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Semántico: fecha inexistente."
+        "Semántico (FECHA_REPORTE): La fecha de reporte 2026-02-30 no existe en el calendario."
+      ],
+      "error_details": [
+        {
+          "phase": "Semántico",
+          "field": "FECHA_REPORTE",
+          "cause": "La fecha de reporte 2026-02-30 no existe en el calendario.",
+          "line": null,
+          "column": null
+        }
       ],
       "sqlite": false
     },
@@ -192,10 +315,19 @@
       "id": "M03",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.192,
-      "input": "OT {\n EQUIPO EQ-XYZ-999\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-014\n}",
+      "ms": 0.554,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 25:99\n  TECNICO TEC-014\n}",
       "errors": [
-        "Semántico: equipo no registrado en catálogo simulado."
+        "Semántico (HORA): La hora de orden 25:99 no es válida en formato de 24 horas."
+      ],
+      "error_details": [
+        {
+          "phase": "Semántico",
+          "field": "HORA",
+          "cause": "La hora de orden 25:99 no es válida en formato de 24 horas.",
+          "line": null,
+          "column": null
+        }
       ],
       "sqlite": false
     },
@@ -203,14 +335,63 @@
       "id": "M04",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.188,
-      "input": "OT {\n EQUIPO EQ-VEN-023\n TIPO CORRECTIVO\n PRIORIDAD ALTA\n ACCION CALIBRAR\n FECHA 2026-10-29\n TECNICO TEC-999\n}",
+      "ms": 0.56,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-XYZ-999\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
-        "Semántico: técnico no registrado en catálogo simulado."
+        "Semántico (EQUIPO): El equipo EQ-XYZ-999 no existe en el catálogo simulado."
+      ],
+      "error_details": [
+        {
+          "phase": "Semántico",
+          "field": "EQUIPO",
+          "cause": "El equipo EQ-XYZ-999 no existe en el catálogo simulado.",
+          "line": null,
+          "column": null
+        }
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "M05",
+      "expected": "semantico",
+      "observed": "semantico",
+      "ms": 0.543,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-999\n}",
+      "errors": [
+        "Semántico (TECNICO): El técnico TEC-999 no existe en el catálogo simulado."
+      ],
+      "error_details": [
+        {
+          "phase": "Semántico",
+          "field": "TECNICO",
+          "cause": "El técnico TEC-999 no existe en el catálogo simulado.",
+          "line": null,
+          "column": null
+        }
+      ],
+      "sqlite": false
+    },
+    {
+      "id": "M06",
+      "expected": "semantico",
+      "observed": "semantico",
+      "ms": 0.546,
+      "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-999\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
+      "errors": [
+        "Semántico (REPORTANTE): El reportante PER-999 no existe en el catálogo simulado."
+      ],
+      "error_details": [
+        {
+          "phase": "Semántico",
+          "field": "REPORTANTE",
+          "cause": "El reportante PER-999 no existe en el catálogo simulado.",
+          "line": null,
+          "column": null
+        }
       ],
       "sqlite": false
     }
   ],
-  "large_ms": 14.477,
+  "large_ms": 9.753,
   "large_stage": "valido"
 }

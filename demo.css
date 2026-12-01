@@ -1,0 +1,14 @@
+.numbered-editor{display:flex;overflow:hidden;border:1px solid var(--border-strong);border-radius:8px;min-width:0}
+.numbered-editor .editor{border:0;border-radius:0;min-width:0;flex:1;line-height:20px;padding:12px 14px}
+#lineNumbers{flex:0 0 48px;white-space:pre;text-align:right;padding:12px 10px;font:12.5px/20px Consolas,monospace;color:var(--muted);background:var(--primary-soft);overflow:hidden;max-height:390px;user-select:none}
+.tree details{margin:4px 0}.tree summary{cursor:pointer}.tree .branch>div{margin:4px 0}
+.machine-scroll{overflow:auto;max-height:480px;border:1px solid var(--border);border-radius:8px;background:white;margin:12px 0}
+.machine-scroll svg{display:block}.machine-scroll text{font:13px Consolas,monospace;fill:var(--text)}
+.machine-scroll .edge-label{font-size:11px;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.machine-scroll .state circle{fill:#fff;stroke:#1e4fa3;stroke-width:2}
+.machine-scroll .state.active circle{fill:#dbeafe;stroke:#6344b8;stroke-width:3}
+.machine-scroll .state.accepting.active circle{fill:#dcfce7;stroke:#15803d}
+.machine-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.machine-controls input{padding:8px;border:1px solid var(--border-strong);border-radius:6px;min-width:0;flex:1 1 220px}
+.history-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 0}
+.history-row span{overflow-wrap:anywhere}.workspace>*,.card{min-width:0}
+@media print{.machine-controls,#historyList,#clearHistory{display:none!important}}

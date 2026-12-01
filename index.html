@@ -3,183 +3,1116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="BioMant-DSL: validador y transpilador de órdenes de mantenimiento de equipos biomédicos.">
-<title>BioMant-DSL</title>
+<meta name="description" content="BioMant-DSL: Aplicación de un validador DSL para reducir inconsistencias en órdenes de mantenimiento de equipos biomédicos hospitalarios en Lima.">
+<title>BioMant-DSL — Validador DSL Biomédico</title>
 <style>
-:root{--blue:#2f5fb3;--blue2:#5f8cd3;--light:#eef4fb;--line:#8ca7ca;--text:#222;--muted:#566579;--ok:#2f7f47;--bad:#a4333f;--warn:#9b6910;--purple:#7351c7;--green:#4f8d48;--yellow:#b98b17}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#dce7f2;color:var(--text);font:12px/1.45 Verdana,Arial,sans-serif}button,input,textarea,select{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 8px 20px}
-header{background:linear-gradient(#3f70c3,#2d5ab0);border:1px solid #264b8e;color:#fff;margin-bottom:8px}.top{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;gap:12px}.brand{font-size:22px;font-weight:700}.brand small{display:block;font-size:11px;color:#dae6fb;font-weight:400;margin-top:3px}.tag{background:#f3f7ff;color:#2f5fb3;border:1px solid #8da9d1;padding:5px 8px;font-weight:700}.nav{display:flex;flex-wrap:wrap;background:#5f8bd1;border-top:1px solid #6f96d1;padding:4px 6px}.nav button{border:0;border-right:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;padding:3px 10px;font-weight:700;cursor:pointer}.nav button.active,.nav button:hover{background:#2b57aa}.nav button:last-child{border-right:0}
-.notice{background:#eef9e8;border:1px solid #a7c999;padding:7px 9px;margin-bottom:8px;color:#315c2d}.section{background:#fff;border:1px solid var(--line);margin-bottom:10px}.sectionTitle{background:linear-gradient(#7199d7,#6088ca);color:#fff;padding:7px 10px;font-size:15px;font-weight:700}.sectionBody{padding:10px;background:#f9fbfe}.subTitle{font-weight:700;color:#244b96;margin:0 0 7px}.view{display:none}.view.active{display:block}
-.process{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:stretch}.proc{background:#fff;border:1px solid var(--line);padding:9px;text-align:center;position:relative}.proc strong{display:block;color:#244b96;margin-bottom:5px}.proc.focus{border:2px solid var(--purple);background:#faf7ff}.proc.focus:after{content:"BioMant-DSL";display:inline-block;margin-top:7px;background:#efe8ff;border:1px solid #b29be4;color:#5b3bb0;padding:2px 5px;font-weight:700}.arrow{display:none}.miniFlow{margin-top:8px;background:#f4f7fb;border:1px dashed #8ca7ca;padding:8px;text-align:center;color:#465872;font-weight:700}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#fff;border:1px solid var(--line)}.cardHead{background:#dde8f8;color:#244b96;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:700}.cardBody{padding:9px}.drop{position:relative;border:1px dashed #668bc3;background:#fbfdff;min-height:142px;display:grid;place-items:center;text-align:center;padding:15px}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.drop.drag{background:#eef5ff;border-color:#2f5fb3}.dropIcon{font-size:28px;color:#2f5fb3}.fileInfo{display:none;margin-top:7px;background:#fff;border:1px solid #c3d2e6;padding:6px 8px}.fileInfo.show{display:flex;justify-content:space-between;gap:8px}.editor{width:100%;min-height:270px;resize:vertical;background:#f8fbff;border:1px solid var(--line);padding:9px;font:12px/1.6 Consolas,"Courier New",monospace;outline:none}.editor:focus{border-color:#2f5fb3}
-.btnRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.btn{border:1px solid #6d8dbb;background:#edf3fd;color:#24416c;padding:6px 9px;font-weight:700;cursor:pointer}.btn.primary{background:#2f5fb3;color:#fff;border-color:#274b8e}.btn.purple{background:#6d4bc0;color:#fff;border-color:#5738a7}.btn.danger{background:#faeeee;color:#84212b;border-color:#c3959a}.btn:hover{filter:brightness(.98)}
-.status{margin-top:7px;padding:6px 8px;border:1px solid #c5d4e8;background:#f7faff;color:#53647b}.status.ok{border-color:#a9ceb2;background:#f3fbf4;color:#2e6f40}.status.bad{border-color:#e0b5b9;background:#fff4f5;color:#8f2630}.status.warn{border-color:#dec993;background:#fffaf0;color:#795616}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}.kpi{background:#fff;border:1px solid var(--line);padding:8px}.kpi span{display:block;color:var(--muted);font-size:11px}.kpi strong{display:block;margin-top:3px;color:#244b96;font-size:15px}.kpi.ok{background:#f4fbf5}.kpi.bad{background:#fff4f5}
-.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.tab{border:1px solid #7897c2;background:#edf3fd;color:#244b96;padding:6px 8px;font-weight:700;cursor:pointer}.tab.active{background:#2f5fb3;color:#fff}.pane{display:none}.pane.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:11px;background:#fff}th,td{border:1px solid #c4d2e4;padding:6px 7px;vertical-align:top;text-align:left}th{background:#dde8f8;color:#244b96}.tableWrap{overflow:auto}.tok{font-family:Consolas,monospace;background:#ecf3fe;color:#244b96;border:1px solid #bfd0ec;padding:1px 4px}.tok.bad{background:#fff0f2;color:#a4333f;border-color:#e5bbc2}.codebox{background:#fff;border:1px solid var(--line);padding:8px;white-space:pre-wrap;font:11px/1.55 Consolas,"Courier New",monospace}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rule{background:#fff;border:1px solid #c3d2e6;padding:7px}.rule b{display:block;color:#244b96;margin-bottom:4px}.tree{background:#fff;border:1px solid var(--line);padding:9px;font:11px/1.55 Consolas,monospace;overflow:auto}.branch{margin-left:18px;border-left:1px solid #9eb4d1;padding-left:10px}.node{display:inline-block;background:#eef4fd;border:1px solid #adc3e1;padding:2px 5px;margin:2px 0}.leaf{background:#fff7df;border-color:#dccb97}.sem{background:#fff;border:1px solid var(--line);padding:8px}.sem ul{margin:5px 0 0 18px;padding:0}.outputGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.select{border:1px solid #7d9ac1;background:#fff;padding:5px}.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.doc{background:#fff;border:1px solid var(--line);padding:8px}.doc h3{margin:0 0 5px;color:#244b96}.doc ul{margin:5px 0 0 18px;padding:0}
-@media(max-width:850px){.process{grid-template-columns:1fr}.two,.grid2,.grid3,.docs,.outputGrid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}@media(max-width:520px){.kpis{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.tag{align-self:flex-start}}
-@media print{body{background:#fff}.nav,.btnRow,.drop,.tag,.notice{display:none!important}.wrap{max-width:none;padding:0}.section{break-inside:avoid}.view{display:block!important}.view:not(#view-result){display:none!important}}
+:root{
+  --bg:#f3f6fb;
+  --surface:#ffffff;
+  --surface-soft:#f8fafd;
+  --border:#dbe3ef;
+  --border-strong:#c4d0e2;
+  --primary:#1e4fa3;
+  --primary-hover:#173e82;
+  --primary-soft:#eef4ff;
+  --accent:#6344b8;
+  --accent-soft:#f4f0ff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --ok:#15803d;
+  --ok-bg:#f0fdf4;
+  --ok-border:#bbf7d0;
+  --bad:#b91c1c;
+  --bad-bg:#fef2f2;
+  --bad-border:#fecaca;
+  --warn:#92400e;
+  --warn-bg:#fffbeb;
+  --warn-border:#fde68a;
+  --radius:10px;
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:13.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+code{
+  font-family:Consolas,"Cascadia Code","Courier New",monospace;
+  font-size:12px;
+  background:#f1f5f9;
+  padding:1px 5px;
+  border-radius:4px;
+  color:#0f172a;
+}
+.wrap{max-width:1200px;margin:0 auto;padding:14px 16px 32px}
+
+/* Header */
+header{
+  background:linear-gradient(135deg,#1e4fa3,#2a62be);
+  color:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 18px;
+  gap:16px;
+}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.2px}
+.brand small{
+  display:block;
+  font-size:11.5px;
+  color:#dbeafe;
+  font-weight:400;
+  margin-top:3px;
+  line-height:1.35;
+}
+.tag{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.28);
+  color:#fff;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  background:rgba(15,23,42,.18);
+  padding:6px 10px;
+}
+.nav button{
+  border:0;
+  background:transparent;
+  color:#e2e8f0;
+  padding:7px 14px;
+  border-radius:6px;
+  font-weight:600;
+  font-size:13px;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.nav button:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav button.active{background:#fff;color:var(--primary)}
+
+/* Views & Sections */
+.view{display:none}
+.view.active{display:block}
+.section{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  margin-bottom:14px;
+  overflow:hidden;
+}
+.sectionTitle{
+  background:var(--surface-soft);
+  border-bottom:1px solid var(--border);
+  color:var(--primary);
+  padding:10px 16px;
+  font-size:14px;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.sectionBody{padding:14px 16px}
+.subTitle{font-weight:700;color:var(--text);font-size:13px;margin:0 0 8px}
+
+/* Compact Workflow Stepper */
+.process{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+}
+.proc{
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.proc strong{
+  display:block;
+  color:var(--text);
+  font-size:12.5px;
+  margin-bottom:4px;
+}
+.proc.focus{
+  background:var(--accent-soft);
+  border-color:#c4b5fd;
+  color:#4c1d95;
+}
+.proc.focus strong{color:var(--accent)}
+.metaBar{
+  margin-top:10px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  font-size:12px;
+  color:var(--muted);
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  border:1px solid #bfdbfe;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+}
+
+/* Workspace Grid */
+.workspace{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.cardHead{
+  background:var(--surface-soft);
+  color:var(--primary);
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  font-weight:700;
+  font-size:13.5px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.cardBody{padding:14px}
+
+.editor{
+  width:100%;
+  min-height:390px;
+  resize:vertical;
+  background:#fbfcfe;
+  border:1px solid var(--border-strong);
+  border-radius:8px;
+  padding:12px 14px;
+  font:12.5px/1.6 Consolas,"Cascadia Code","Courier New",monospace;
+  color:#0f172a;
+  outline:none;
+}
+.editor:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(30,79,163,.12)}
+
+.drop{
+  position:relative;
+  border:1.5px dashed #93b4e4;
+  background:var(--surface-soft);
+  border-radius:8px;
+  min-height:112px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:14px;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop:hover,.drop.drag{background:var(--primary-soft);border-color:var(--primary)}
+.dropIcon{font-size:22px;color:var(--primary);margin-bottom:2px}
+.fileInfo{
+  display:none;
+  margin-top:10px;
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 10px;
+  align-items:center;
+}
+.fileInfo.show{display:flex;justify-content:space-between;gap:8px}
+
+/* Buttons */
+.btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{
+  border:1px solid var(--border-strong);
+  background:#fff;
+  color:var(--text);
+  padding:7px 13px;
+  border-radius:7px;
+  font-weight:600;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.btn:hover{background:var(--surface-soft);border-color:#94a3b8}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.purple{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.purple:hover{filter:brightness(.94)}
+.btn.danger{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-border)}
+
+/* Status Banners */
+.status{
+  margin-top:10px;
+  padding:9px 12px;
+  border:1px solid var(--border);
+  background:var(--surface-soft);
+  color:var(--muted);
+  border-radius:8px;
+  font-size:12.5px;
+}
+.status.ok{border-color:var(--ok-border);background:var(--ok-bg);color:var(--ok)}
+.status.bad{border-color:var(--bad-border);background:var(--bad-bg);color:var(--bad)}
+.status.warn{border-color:var(--warn-border);background:var(--warn-bg);color:var(--warn)}
+
+/* Catalog Box */
+.catalogBox{
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:11px 12px;
+  margin-top:12px;
+  font-size:12px;
+}
+.catalogRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.catalogLabel{font-weight:700;color:var(--text);min-width:74px}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.kpi{
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:11px 13px;
+}
+.kpi span{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.kpi strong{display:block;margin-top:4px;color:var(--primary);font-size:15px}
+.kpi.ok{background:var(--ok-bg);border-color:var(--ok-border)}
+.kpi.ok strong{color:var(--ok)}
+.kpi.bad{background:var(--bad-bg);border-color:var(--bad-border)}
+.kpi.bad strong{color:var(--bad)}
+
+/* Sub-tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.tab{
+  border:1px solid var(--border);
+  background:var(--surface-soft);
+  color:var(--text);
+  padding:7px 13px;
+  border-radius:7px;
+  font-weight:600;
+  font-size:12.5px;
+  cursor:pointer;
+}
+.tab:hover{background:var(--primary-soft);border-color:#bfdbfe}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pane{display:none}.pane.active{display:block}
+
+/* Tables & Trees */
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--surface-soft);color:var(--primary);font-weight:700;border-top:1px solid var(--border)}
+tr:hover td{background:#fafcff}
+.tableWrap{overflow:auto;max-height:420px;border:1px solid var(--border);border-radius:8px}
+.tok{
+  font-family:Consolas,monospace;
+  background:var(--primary-soft);
+  color:var(--primary);
+  border:1px solid #bfdbfe;
+  padding:2px 6px;
+  border-radius:5px;
+  font-size:11.5px;
+  display:inline-block;
+}
+.tok.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-border)}
+.badge{
+  display:inline-block;
+  padding:2px 8px;
+  font-weight:700;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-size:11px;
+}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-border)}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-border)}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-border)}
+
+.codebox{
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:11px 13px;
+  white-space:pre-wrap;
+  font:12px/1.55 Consolas,"Cascadia Code","Courier New",monospace;
+  overflow:auto;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule{background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:12px}
+.rule b{display:block;color:var(--primary);margin-bottom:5px;font-size:13px}
+.tree{
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  font:12px/1.6 Consolas,monospace;
+  overflow:auto;
+}
+.branch{margin-left:18px;border-left:1px solid #cbd5e1;padding-left:12px}
+.node{
+  display:inline-block;
+  background:#fff;
+  border:1px solid var(--border-strong);
+  border-radius:5px;
+  padding:2px 7px;
+  margin:2px 0;
+}
+.sem{background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:12px}
+.sem ul{margin:6px 0 0 18px;padding:0}
+.sem li{margin-bottom:4px}
+.outputGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.select{border:1px solid var(--border-strong);background:#fff;padding:6px 10px;border-radius:6px;font-size:12.5px}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.doc{background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:13px}
+.doc h3{margin:0 0 7px;color:var(--primary);font-size:13.5px}
+.doc ul{margin:5px 0 0 18px;padding:0}
+.doc li{margin-bottom:4px}
+
+details.fold{
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--surface-soft);
+  padding:8px 12px;
+  margin-top:10px;
+}
+details.fold summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--primary);
+  font-size:12.5px;
+}
+details.fold[open] summary{margin-bottom:8px}
+
+.printOnly{display:none}
+.mt10{margin-top:10px}
+.mt12{margin-top:12px}
+
+@media(max-width:920px){
+  .process,.workspace,.grid2,.docs,.outputGrid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .kpis{grid-template-columns:1fr}
+  .top{align-items:flex-start;flex-direction:column}
+}
+@media print{
+  body{background:#fff}
+  .nav,.btnRow,.drop,.tag{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .section{box-shadow:none;break-inside:avoid}
+  .view{display:block!important}
+  .view:not(#view-result){display:none!important}
+  .printOnly{display:block!important}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="top"><div class="brand">BioMant-DSL<small>Validador y transpilador de órdenes de mantenimiento biomédico</small></div><div class="tag">DSL · Léxico · Sintáctico · Semántico · Traducción</div></div>
+  <div class="top">
+    <div class="brand">
+      BioMant-DSL
+      <small>APLICACIÓN DE UN VALIDADOR DSL PARA REDUCIR INCONSISTENCIAS EN ÓRDENES DE MANTENIMIENTO DE EQUIPOS BIOMÉDICOS HOSPITALARIOS EN LIMA</small>
+    </div>
+    <div class="tag">Lark · Python · AFND/AFD · JSON/SQL</div>
+  </div>
   <div class="nav">
-    <button class="navBtn active" data-view="case">A) Caso</button>
-    <button class="navBtn" data-view="result">C) Resultado</button>
+    <button class="navBtn active" data-view="case">A) Caso y entrada</button>
+    <button class="navBtn" data-view="result">C) Resultado y reporte</button>
     <button class="navBtn" data-view="internal">B) Proceso interno</button>
-    <button class="navBtn" data-view="docs">Reglas</button>
+    <button class="navBtn" data-view="docs">Reglas y catálogos</button>
   </div>
 </header>
-<div class="notice"><b>Proceso empresarial:</b> Prototipo académico con Lark (Python). BioMant-DSL se ejecuta después de definir la orden de mantenimiento y antes de registrarla en el sistema.</div>
 
 <main>
 <section id="view-case" class="view active">
   <div class="section">
-    <div class="sectionTitle">A) CASO — Proceso general del negocio</div>
+    <div class="sectionTitle">
+      <span>Flujo del proceso — Área de Ingeniería Clínica</span>
+      <span class="pill">Servicio ejemplo: UCI_ADULTOS</span>
+    </div>
     <div class="sectionBody">
       <div class="process">
-        <div class="proc"><strong>1. Registro de solicitud</strong>El usuario reporta la necesidad de mantenimiento del equipo.</div>
-        <div class="proc focus"><strong>2. Definición de la orden</strong>Se completa la orden con los campos del DSL.</div>
-        <div class="proc"><strong>3. Validación y procesamiento</strong>Se ejecutan los análisis léxico, sintáctico y semántico.</div>
-        <div class="proc"><strong>4. Registro en el sistema</strong>La orden validada se transforma y almacena.</div>
-        <div class="proc"><strong>5. Seguimiento y reportes</strong>El sistema consulta estados y genera reportes.</div>
+        <div class="proc"><strong>1. Reporte de falla</strong>Personal asistencial reporta el equipo con falla.</div>
+        <div class="proc"><strong>2. Orden de trabajo</strong>Coordinador de Ing. Clínica redacta la orden y asigna técnico.</div>
+        <div class="proc focus"><strong>3. Validación DSL</strong>BioMant-DSL valida formato, estructura y reglas antes del registro.</div>
+        <div class="proc"><strong>4. Corrección / Registro</strong>Si hay error, corrige y revalida; si pasa, genera JSON y SQL.</div>
+        <div class="proc"><strong>5. Seguimiento</strong>Orden lista para almacenamiento e indicadores.</div>
       </div>
-      <div class="miniFlow">Solicitud → Definición de la orden → <span style="color:#6744b4">BioMant-DSL</span> → Registro/CRUD → Reportería</div>
     </div>
   </div>
 
-  <div class="section">
-    <div class="sectionTitle">1. Breve explicación del proceso</div>
-    <div class="sectionBody">
-      <p>BioMant-DSL recibe una orden de mantenimiento escrita con una estructura definida. Primero reconoce palabras, códigos y valores mediante el análisis léxico; luego comprueba el orden de los campos con una gramática libre de contexto; después valida reglas básicas del dominio y, si la orden es correcta, la transforma a un formato que puede utilizar el sistema, como JSON o SQL.</p>
-    </div>
-  </div>
-
-  <div class="two">
+  <div class="workspace">
     <div class="card">
-      <div class="cardHead">2. Ingreso de datos — cargar archivo</div>
+      <div class="cardHead">
+        <span>Editor de orden BioMant-DSL</span>
+        <span style="font-weight:400;font-size:12px;color:var(--muted)">18 campos obligatorios + ALARMA opcional</span>
+      </div>
+      <div class="cardBody">
+        <label for="demoCase">Probar caso:</label>
+        <select id="demoCase" class="select">
+          <option value="">Selecciona un escenario…</option>
+          <option value="valid">Orden válida</option>
+          <option value="lex">Error léxico: SOL-26-0042</option>
+          <option value="syntax">Error sintáctico: sin FALLA</option>
+          <option value="semantic">Error semántico: HORA 09:20</option>
+          <option value="reporter">Reportante fuera de catálogo: PER-999</option>
+        </select>
+        <div class="numbered-editor mt10">
+          <div id="lineNumbers" aria-hidden="true">1</div>
+          <textarea id="editor" class="editor" wrap="off" aria-label="Orden BioMant-DSL" spellcheck="false" placeholder="Escribe o carga una orden BioMant-DSL..."></textarea>
+        </div>
+        <div id="editorStatus" class="status">Esperando una orden.</div>
+        <div class="btnRow">
+          <button id="analyzeBtn" class="btn primary">Analizar orden</button>
+          <button id="sampleBtn" class="btn">Cargar ejemplo</button>
+          <button id="sampleAlarmBtn" class="btn">Ejemplo con ALARMA</button>
+          <button id="clearBtn" class="btn">Limpiar</button>
+        </div>
+        <details class="mt12"><summary>Historial de validaciones</summary>
+          <p>Últimas 10 órdenes, guardadas solo en este navegador. Pulsa Recuperar para corregir y volver a analizar.</p>
+          <div id="historyList"></div>
+          <p id="historyNotice" role="status"></p>
+          <button id="clearHistory" class="btn">Borrar historial</button>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardHead">Carga de archivo y datos de demostración</div>
       <div class="cardBody">
         <div id="drop" class="drop">
           <input id="fileInput" type="file" accept=".txt,.dsl,text/plain">
-          <div><div class="dropIcon">⇧</div><b>Arrastra un archivo o haz clic</b><br><span style="color:#596b82">Formatos: .txt / .dsl · máximo 2 MB</span></div>
+          <div>
+            <div class="dropIcon">⇧</div>
+            <b>Arrastra un archivo .txt o .dsl, o haz clic</b><br>
+            <span style="color:var(--muted);font-size:12px">Una sola orden por entrada · máximo 2 MB</span>
+          </div>
         </div>
-        <div id="fileInfo" class="fileInfo"><span><b id="fileName">—</b><br><small id="fileMeta">—</small></span><button id="removeFile" class="btn danger">Quitar</button></div>
-        <div class="btnRow"><button id="sampleBtn" class="btn">Cargar ejemplo</button><button id="downloadBtn" class="btn">Descargar plantilla</button></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="cardHead">2. Ingreso de datos — escribir código DSL</div>
-      <div class="cardBody">
-        <textarea id="editor" class="editor" spellcheck="false" placeholder="Escribe o carga una orden BioMant-DSL..."></textarea>
-        <div id="editorStatus" class="status">Esperando una orden.</div>
-        <div class="btnRow"><button id="analyzeBtn" class="btn primary">Analizar orden</button><button id="clearBtn" class="btn">Limpiar</button></div>
+        <div id="fileInfo" class="fileInfo">
+          <span><b id="fileName">—</b> <small id="fileMeta" style="color:var(--muted)">—</small></span>
+          <button id="removeFile" class="btn danger">Quitar</button>
+        </div>
+        <div class="btnRow">
+          <button id="downloadBtn" class="btn">Descargar plantilla (.dsl)</button>
+        </div>
+
+        <div class="catalogBox">
+          <b>Catálogos simulados (prototipo académico)</b>
+          <div class="catalogRow">
+            <span class="catalogLabel">Equipos:</span>
+            <code>EQ-VEN-023</code> <code>EQ-MON-001</code> <code>EQ-BOM-002</code>
+          </div>
+          <div class="catalogRow">
+            <span class="catalogLabel">Técnicos:</span>
+            <code>TEC-014</code> <code>TEC-001</code> <code>TEC-002</code>
+          </div>
+          <div class="catalogRow">
+            <span class="catalogLabel">Servicio:</span>
+            <code>UCI_ADULTOS</code> <span style="color:var(--muted)">· Responsable: Área de Ingeniería Clínica</span>
+          </div>
+        </div>
+
+        <details class="fold">
+          <summary>Ver reglas rápidas de escritura</summary>
+          <div style="font-size:12px;color:var(--muted)">
+            • Los 18 campos son obligatorios y siguen un orden estricto.<br>
+            • Si el equipo reporta alarma, agrega <code>ALARMA "..."</code> justo después de <code>ESTADO_EQUIPO</code>.<br>
+            • Los textos entre comillas admiten espacios, minúsculas y tildes.
+          </div>
+        </details>
       </div>
     </div>
   </div>
 </section>
 
 <section id="view-result" class="view">
+  <div class="printOnly" style="margin-bottom:12px;border-bottom:2px solid #1e4fa3;padding-bottom:8px">
+    <h2 style="margin:0;color:#1e4fa3;font-size:16px">BioMant-DSL — Reporte de Validación y Transpilación</h2>
+    <div style="font-size:11.5px;color:#475569">APLICACIÓN DE UN VALIDADOR DSL PARA REDUCIR INCONSISTENCIAS EN ÓRDENES DE MANTENIMIENTO DE EQUIPOS BIOMÉDICOS HOSPITALARIOS EN LIMA</div>
+    <div id="printTimestamp" style="font-size:11px;color:#64748b;margin-top:3px"></div>
+  </div>
+
   <div class="section">
-    <div class="sectionTitle">C) RESULTADO — Validación y traducción</div>
+    <div class="sectionTitle">C) RESULTADO — Diagnóstico por fases</div>
     <div class="sectionBody">
-      <div class="kpis"><div id="kLex" class="kpi"><span>Análisis léxico</span><strong>Pendiente</strong></div><div id="kSyn" class="kpi"><span>Análisis sintáctico</span><strong>Pendiente</strong></div><div id="kSem" class="kpi"><span>Análisis semántico</span><strong>Pendiente</strong></div><div id="kOut" class="kpi"><span>Resultado</span><strong>Sin ejecutar</strong></div></div>
-      <div id="resultStatus" class="status">Ejecuta el análisis desde la pestaña Caso.</div>
+      <div class="kpis">
+        <div id="kLex" class="kpi"><span>1. Análisis léxico</span><strong>Pendiente</strong></div>
+        <div id="kSyn" class="kpi"><span>2. Análisis sintáctico</span><strong>Pendiente</strong></div>
+        <div id="kSem" class="kpi"><span>3. Análisis semántico</span><strong>Pendiente</strong></div>
+        <div id="kOut" class="kpi"><span>4. Resultado general</span><strong>Sin ejecutar</strong></div>
+      </div>
+      <div id="resultStatus" class="status">Ejecuta el análisis desde la pestaña «A) Caso y entrada».</div>
+      <div id="errorDetailBox" class="mt10"></div>
     </div>
   </div>
+
   <div class="section">
-    <div class="sectionTitle">Traducción</div>
+    <div class="sectionTitle">Orden analizada y traducción</div>
     <div class="sectionBody">
-      <div class="btnRow" style="margin-top:0"><label><b>Formato:</b> <select id="format" class="select"><option value="json">JSON</option><option value="sql">SQL</option></select></label><button id="refreshOut" class="btn">Actualizar salida</button><button id="copyOut" class="btn">Copiar</button><button id="printBtn" class="btn purple">Reporte PDF</button></div>
-      <div class="outputGrid" style="margin-top:8px"><div><div class="subTitle">Orden validada</div><div id="normalized" class="codebox">Sin resultado.</div></div><div><div class="subTitle">Salida del transpilador</div><div id="translation" class="codebox">Sin traducción.</div></div></div>
+      <div class="btnRow" style="margin-top:0">
+        <label style="display:inline-flex;align-items:center;gap:6px"><b>Formato:</b> <select id="format" class="select"><option value="json">JSON</option><option value="sql">SQL parametrizado</option></select></label>
+        <button id="refreshOut" class="btn">Actualizar</button>
+        <button id="copyOut" class="btn">Copiar salida</button>
+        <button id="printBtn" class="btn purple">Guardar / Imprimir Reporte PDF</button>
+      </div>
+      <div class="outputGrid mt10">
+        <div>
+          <div class="subTitle">Orden analizada (entrada DSL)</div>
+          <div id="analyzedOrderBox" class="codebox">Sin orden analizada.</div>
+        </div>
+        <div>
+          <div class="subTitle">Salida del transpilador</div>
+          <div id="translation" class="codebox">Sin traducción.</div>
+        </div>
+      </div>
+      <div class="mt10" id="sqlParamsWrap" style="display:none">
+        <div class="subTitle">Parámetros SQL separados (19 campos)</div>
+        <div id="sqlParamsBox" class="codebox"></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="view-internal" class="view">
   <div class="section">
-    <div class="sectionTitle">B) PROCESO INTERNO</div>
+    <div class="sectionTitle">B) PROCESO INTERNO — Fases del compilador</div>
     <div class="sectionBody">
-      <div class="tabs"><button class="tab active" data-pane="lex">3.1 Análisis léxico</button><button class="tab" data-pane="syn">3.2 Análisis sintáctico</button><button class="tab" data-pane="sem">3.3 Análisis semántico</button><button class="tab" data-pane="trans">Traducción</button></div>
+      <div id="phaseNotice" class="status" style="margin-top:0">Ejecuta un análisis para ver los resultados internos. Las fases completadas permanecen visibles aunque falle una fase posterior.</div>
+      <div class="tabs mt10">
+        <button class="tab active" data-pane="lex">3.1 Léxico y autómatas</button>
+        <button class="tab" data-pane="syn">3.2 Sintáctico (GLC)</button>
+        <button class="tab" data-pane="sem">3.3 Semántico (AST)</button>
+        <button class="tab" data-pane="trans">3.4 Traducción</button>
+      </div>
 
       <div id="pane-lex" class="pane active">
         <div class="grid2">
-          <div><div class="subTitle">Tokens y lexemas</div><div id="tokenTable" class="tableWrap"><div class="status">Sin análisis.</div></div></div>
-          <div><div class="subTitle">Expresiones regulares</div><div class="tableWrap"><table><thead><tr><th>Campo</th><th>Expresión regular</th></tr></thead><tbody><tr><td>ID equipo</td><td><code>^EQ-[A-Z]{3}-[0-9]{3}$</code></td></tr><tr><td>Tipo</td><td><code>^(PREVENTIVO|CORRECTIVO)$</code></td></tr><tr><td>Prioridad</td><td><code>^(BAJA|MEDIA|ALTA|CRITICA)$</code></td></tr><tr><td>Acción</td><td><code>^(INSPECCIONAR|LIMPIAR|CALIBRAR|REPARAR|REEMPLAZAR)$</code></td></tr><tr><td>Fecha</td><td><code>^[0-9]{4}-[0-9]{2}-[0-9]{2}$</code></td></tr><tr><td>Técnico</td><td><code>^TEC-[0-9]{3}$</code></td></tr></tbody></table></div></div>
+          <div class="rule">
+            <b>Alfabeto Σ y textos entre comillas (TEXTO)</b>
+            <code>Σ = { A–Z, a–z, tildes/ñ, 0–9, espacio, tab, CR, LF, {, }, ", -, _, :, ,, ., ;, /, (, ) }</code>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">Solo dentro de <code>TEXTO ("...")</code> se permiten espacios, minúsculas, tildes y signos básicos.</p>
+          </div>
+          <div class="rule">
+            <b>Prefijos comunes y fronteras</b>
+            <p style="margin:0;font-size:12.5px;color:var(--muted)">Cada palabra reservada usa prioridad <code>KW_*</code> y frontera <code>(?=[ \t\r\n{}]|$)</code> para distinguir <code>FECHA</code> de <code>FECHA_REPORTE</code>, <code>HORA</code> de <code>HORA_REPORTE</code> y <code>EQUIPO</code> de <code>ESTADO_EQUIPO</code>.</p>
+          </div>
         </div>
-        <div class="grid2" style="margin-top:8px"><div class="rule"><b>AFND</b>Se utiliza como representación inicial de los patrones definidos por las expresiones regulares. Permite varias transiciones posibles antes de obtener una forma determinista.</div><div class="rule"><b>AFD</b>Reconoce cada lexema con una transición definida por símbolo. Si el valor no llega a un estado de aceptación, se registra un error léxico.</div></div>
-        <div style="margin-top:8px"><div class="subTitle">Tabla de transiciones resumida</div><div class="tableWrap"><table><thead><tr><th>Token</th><th>Estado inicial</th><th>Entrada esperada</th><th>Estado final</th></tr></thead><tbody><tr><td>ID_EQUIPO</td><td>q0</td><td>EQ-AAA-999</td><td>qAcepta</td></tr><tr><td>FECHA_VAL</td><td>q0</td><td>AAAA-MM-DD</td><td>qAcepta</td></tr><tr><td>ID_TECNICO</td><td>q0</td><td>TEC-999</td><td>qAcepta</td></tr></tbody></table></div></div>
+
+        <div class="mt12">
+          <div class="subTitle">Tokens y lexemas detectados en la entrada (línea y columna)</div>
+          <div id="tokenTable" class="tableWrap"><div class="status" style="margin:0;border:0">Sin análisis.</div></div>
+        </div>
+
+        <details class="fold mt12" open>
+          <summary>Tabla de reglas léxicas (14 tipos de token agrupados)</summary>
+          <div id="lexRulesTable" class="tableWrap"><div class="status" style="margin:0;border:0">Cargando reglas léxicas...</div></div>
+        </details>
+
+        <div class="mt12 rule" id="automataBox">
+          <b>Autómatas AFND y AFD agrupados por tipo de token (sin duplicar patrones compartidos)</b>
+          <div style="margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <label>Token: <select id="machineToken" class="select"></select></label>
+            <label>Vista: <select id="machineType" class="select"><option value="nfa">AFND</option><option value="dfa">AFD (determinista)</option></select></label>
+          </div>
+          <div id="machineMeta" class="status" style="margin:0 0 8px">Cargando autómatas...</div>
+          <div id="machineExplorer"></div>
+          <details class="mt12"><summary>Tabla completa de transiciones</summary><div id="machineInfo" class="tableWrap"></div></details>
+          <div id="jflapStatus" class="mt10"></div>
+        </div>
       </div>
 
       <div id="pane-syn" class="pane">
-        <div class="grid2"><div><div class="subTitle">Gramática libre de contexto G=(V,T,P,S)</div><div class="codebox">V = { &lt;orden&gt;, &lt;equipo&gt;, &lt;tipo&gt;, &lt;prioridad&gt;, &lt;accion&gt;, &lt;fecha&gt;, &lt;tecnico&gt; }
-T = { OT, {, }, EQUIPO, TIPO, PRIORIDAD, ACCION, FECHA, TECNICO, ID_EQUIPO, TIPO_VAL, PRIORIDAD_VAL, ACCION_VAL, FECHA_VAL, ID_TECNICO }
+        <div class="grid2">
+          <div>
+            <div class="subTitle">Gramática libre de contexto G = (V, T, P, S)</div>
+            <div class="codebox" style="max-height:460px">V = { &lt;orden&gt;, &lt;codigo_orden&gt;, &lt;solicitud&gt;, &lt;servicio&gt;, &lt;ubicacion&gt;, &lt;reportante&gt;, &lt;fecha_reporte&gt;, &lt;hora_reporte&gt;, &lt;equipo&gt;, &lt;falla&gt;, &lt;momento_falla&gt;, &lt;estado_equipo&gt;, &lt;alarma&gt;, &lt;contacto&gt;, &lt;tipo&gt;, &lt;prioridad&gt;, &lt;accion&gt;, &lt;fecha&gt;, &lt;hora&gt;, &lt;tecnico&gt; }
+
+T = { OT, {, }, CODIGO_ORDEN, ID_ORDEN, SOLICITUD, ID_SOLICITUD, SERVICIO, SERVICIO_VAL, UBICACION, TEXTO, REPORTANTE, ID_REPORTANTE, FECHA_REPORTE, FECHA_VAL, HORA_REPORTE, HORA_VAL, EQUIPO, ID_EQUIPO, FALLA, MOMENTO_FALLA, ESTADO_EQUIPO, ESTADO_EQUIPO_VAL, ALARMA, CONTACTO, CONTACTO_VAL, TIPO, TIPO_VAL, PRIORIDAD, PRIORIDAD_VAL, ACCION, ACCION_VAL, FECHA, HORA, TECNICO, ID_TECNICO }
+
 S = &lt;orden&gt;
 
 P:
-&lt;orden&gt; ::= OT { &lt;equipo&gt; &lt;tipo&gt; &lt;prioridad&gt; &lt;accion&gt; &lt;fecha&gt; &lt;tecnico&gt; }
+&lt;orden&gt; ::= OT { &lt;codigo_orden&gt; &lt;solicitud&gt; &lt;servicio&gt; &lt;ubicacion&gt; &lt;reportante&gt; &lt;fecha_reporte&gt; &lt;hora_reporte&gt; &lt;equipo&gt; &lt;falla&gt; &lt;momento_falla&gt; &lt;estado_equipo&gt; [&lt;alarma&gt;] &lt;contacto&gt; &lt;tipo&gt; &lt;prioridad&gt; &lt;accion&gt; &lt;fecha&gt; &lt;hora&gt; &lt;tecnico&gt; }
+&lt;codigo_orden&gt; ::= CODIGO_ORDEN ID_ORDEN
+&lt;solicitud&gt; ::= SOLICITUD ID_SOLICITUD
+&lt;servicio&gt; ::= SERVICIO SERVICIO_VAL
+&lt;ubicacion&gt; ::= UBICACION TEXTO
+&lt;reportante&gt; ::= REPORTANTE ID_REPORTANTE
+&lt;fecha_reporte&gt; ::= FECHA_REPORTE FECHA_VAL
+&lt;hora_reporte&gt; ::= HORA_REPORTE HORA_VAL
 &lt;equipo&gt; ::= EQUIPO ID_EQUIPO
+&lt;falla&gt; ::= FALLA TEXTO
+&lt;momento_falla&gt; ::= MOMENTO_FALLA TEXTO
+&lt;estado_equipo&gt; ::= ESTADO_EQUIPO ESTADO_EQUIPO_VAL
+&lt;alarma&gt; ::= ALARMA TEXTO   (opcional)
+&lt;contacto&gt; ::= CONTACTO CONTACTO_VAL
 &lt;tipo&gt; ::= TIPO TIPO_VAL
 &lt;prioridad&gt; ::= PRIORIDAD PRIORIDAD_VAL
 &lt;accion&gt; ::= ACCION ACCION_VAL
 &lt;fecha&gt; ::= FECHA FECHA_VAL
-&lt;tecnico&gt; ::= TECNICO ID_TECNICO</div></div><div><div class="subTitle">Derivación</div><div id="derivation" class="codebox">Sin análisis.</div></div></div>
-        <div style="margin-top:8px"><div class="subTitle">Árbol sintáctico</div><div id="syntaxTree" class="tree">Sin árbol.</div></div>
+&lt;hora&gt; ::= HORA HORA_VAL
+&lt;tecnico&gt; ::= TECNICO ID_TECNICO</div>
+          </div>
+          <div>
+            <div class="subTitle">Derivación por la izquierda (entrada real)</div>
+            <div id="derivation" class="codebox" style="max-height:460px">Sin análisis.</div>
+          </div>
+        </div>
+        <div class="mt12">
+          <div class="subTitle">Árbol sintáctico concreto (Lark LALR)</div>
+          <div id="syntaxTree" class="tree">Sin árbol.</div>
+        </div>
       </div>
 
       <div id="pane-sem" class="pane">
-        <div class="grid2"><div class="sem"><b>Reglas semánticas</b><ul><li>La fecha debe existir en el calendario. Los códigos de equipo y técnico deben existir en los catálogos simulados.</li><li>Los valores de TIPO, PRIORIDAD y ACCION y el formato de los identificadores ya se comprueban en el análisis léxico.</li></ul></div><div class="sem"><b>Atributos sintetizados</b><ul><li><code>orden.valida</code>: resultado total de la validación.</li><li><code>orden.equipo</code>: identificador reconocido.</li><li><code>orden.fecha</code>: fecha validada.</li><li><code>orden.prioridad</code>: prioridad reconocida.</li></ul></div></div>
-        <div style="margin-top:8px"><div class="subTitle">Árbol semántico</div><div id="semanticTree" class="tree">Sin análisis.</div></div>
+        <div class="grid2">
+          <div class="sem">
+            <b>Reglas semánticas evaluadas</b>
+            <div id="semanticRulesBox" class="mt10"><div class="status" style="margin:0">Sin análisis.</div></div>
+          </div>
+          <div class="sem">
+            <b>Criterios de consistencia biomédica</b>
+            <ul>
+              <li>Fechas válidas en calendario real (<code>FECHA_REPORTE</code> y <code>FECHA</code>).</li>
+              <li>Horas válidas en formato 24h <code>00:00–23:59</code> (<code>HORA_REPORTE</code> y <code>HORA</code>).</li>
+              <li>Cronología: creación <code>(FECHA, HORA)</code> igual o posterior al reporte <code>(FECHA_REPORTE, HORA_REPORTE)</code>.</li>
+              <li>Existencia de <code>EQUIPO</code>, <code>TECNICO</code> y <code>REPORTANTE</code> en los catálogos simulados.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt12">
+          <div class="subTitle">Árbol de Sintaxis Abstracta (AST — Solicitud, Orden y Reglas)</div>
+          <div id="semanticTree" class="tree">Sin análisis.</div>
+        </div>
       </div>
 
       <div id="pane-trans" class="pane">
-        <div class="grid2"><div class="rule"><b>Tipo de solución</b>BioMant-DSL se plantea como un transpilador porque transforma un DSL de alto nivel a otro formato de alto nivel, como JSON o SQL, para integrarse con el sistema empresarial.</div><div class="rule"><b>Resultado</b>Una orden válida puede convertirse a datos estructurados para el CRUD, la base de datos y la reportería del proceso de mantenimiento.</div></div>
-        <div style="margin-top:8px"><div class="subTitle">Vista previa de la traducción</div><div id="transPreview" class="codebox">Sin traducción.</div></div>
+        <div class="grid2">
+          <div class="rule"><b>Transpilación controlada</b>Solo se genera salida cuando se superan las fases léxica, sintáctica y semántica.</div>
+          <div class="rule"><b>SQL parametrizado</b>Sentencia <code>INSERT</code> con los 19 campos (incluidos <code>solicitud</code> y <code>alarma</code>) y arreglo de parámetros separado.</div>
+        </div>
+        <div class="mt12"><div class="subTitle">Vista previa de la traducción</div><div id="transPreview" class="codebox">Sin traducción.</div></div>
       </div>
     </div>
   </div>
 </section>
 
 <section id="view-docs" class="view">
-  <div class="section"><div class="sectionTitle">Reglas y alcance de BioMant-DSL</div><div class="sectionBody docs">
-    <div class="doc"><h3>Campos de la orden</h3><ul><li>EQUIPO: código del activo.</li><li>TIPO: preventivo o correctivo.</li><li>PRIORIDAD: baja, media, alta o crítica.</li><li>ACCION: tarea principal.</li><li>FECHA: AAAA-MM-DD.</li><li>TECNICO: código del responsable.</li></ul></div>
-    <div class="doc"><h3>Por qué se necesita el analizador</h3><p>El proceso utiliza reglas, formatos y un mini lenguaje. Por ello se justifica aplicar análisis léxico, sintáctico y semántico antes de registrar la orden.</p></div>
-    <div class="doc"><h3>Error léxico</h3><p>Ocurre cuando un lexema no cumple el patrón esperado, por ejemplo <code>EQ-23</code> o <code>TEC-A14</code>.</p></div>
-    <div class="doc"><h3>Error sintáctico</h3><p>Ocurre cuando falta un campo o aparece en un orden diferente al definido por la gramática.</p></div>
-    <div class="doc"><h3>Error semántico</h3><p>Ocurre cuando la estructura es correcta, pero el valor no tiene sentido dentro de las reglas, por ejemplo una fecha inexistente.</p></div>
-    <div class="doc"><h3>Alcance actual</h3><p>La página permite cargar o escribir órdenes, ejecutar los análisis, visualizar la estructura interna y generar una traducción demostrativa a JSON o SQL.</p></div>
-  </div></div>
+  <div class="section">
+    <div class="sectionTitle">Reglas de BioMant-DSL y catálogos simulados</div>
+    <div class="sectionBody docs">
+      <div class="doc">
+        <h3>Estructura de la orden (18 obligatorios + ALARMA)</h3>
+        <ul>
+          <li><code>CODIGO_ORDEN</code>, <code>SOLICITUD</code>, <code>SERVICIO</code>, <code>UBICACION</code></li>
+          <li><code>REPORTANTE</code>, <code>FECHA_REPORTE</code>, <code>HORA_REPORTE</code></li>
+          <li><code>EQUIPO</code>, <code>FALLA</code>, <code>MOMENTO_FALLA</code>, <code>ESTADO_EQUIPO</code></li>
+          <li>Opcional: <code>ALARMA "..."</code> justo después de <code>ESTADO_EQUIPO</code></li>
+          <li><code>CONTACTO</code>, <code>TIPO</code>, <code>PRIORIDAD</code>, <code>ACCION</code>, <code>FECHA</code>, <code>HORA</code>, <code>TECNICO</code></li>
+        </ul>
+      </div>
+      <div class="doc">
+        <h3>Catálogos simulados y roles</h3>
+        <ul>
+          <li><b>Responsable:</b> Área de Ingeniería Clínica.</li>
+          <li><b>Equipos:</b> <code>EQ-VEN-023</code>, <code>EQ-MON-001</code>, <code>EQ-BOM-002</code>.</li>
+          <li><b>Técnicos:</b> <code>TEC-014</code>, <code>TEC-001</code>, <code>TEC-002</code>.</li>
+          <li><b>Reportantes:</b> <code>PER-103</code>, <code>PER-101</code>, <code>PER-102</code>.</li>
+          <li><b>Servicio ejemplo:</b> <code>UCI_ADULTOS</code>.</li>
+        </ul>
+      </div>
+      <div class="doc">
+        <h3>Errores por fase</h3>
+        <p><b>Léxico:</b> formato inválido (ej. <code>SOL-26-0042</code>) o símbolo no permitido.<br>
+        <b>Sintáctico:</b> campo faltante (ej. sin <code>FALLA</code>), duplicado o fuera de orden.<br>
+        <b>Semántico:</b> fecha imposible, hora inválida, orden anterior al reporte o código fuera de catálogo.</p>
+      </div>
+      <div class="doc">
+        <h3>Reporte PDF y archivos JFLAP</h3>
+        <p>Usa <b>Guardar / Imprimir Reporte PDF</b> en la pestaña Resultado para exportar la orden analizada, diagnóstico y traducción. Los 28 archivos <code>.jff</code> están en la carpeta <code>jflap/</code>.</p>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 </div>
+
+<link rel="stylesheet" href="/demo.css">
+<script src="/demo.js"></script>
 <script>
-const SAMPLE=`OT {\n  EQUIPO EQ-VEN-023\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION CALIBRAR\n  FECHA 2026-11-05\n  TECNICO TEC-014\n}`;
-const editor=document.getElementById('editor');
-let last=null;
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function setView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v))}
-document.querySelectorAll('.navBtn').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('pane-'+b.dataset.pane).classList.add('active')});
-function editorState(){const t=editor.value.trim();const e=document.getElementById('editorStatus');e.className='status'+(t?' ok':'');e.textContent=t?`${editor.value.split(/\r?\n/).length} líneas listas para analizar.`:'Esperando una orden.'}
-editor.addEventListener('input',editorState);
-document.getElementById('sampleBtn').onclick=()=>{editor.value=SAMPLE;editorState()};
-document.getElementById('clearBtn').onclick=()=>{editor.value='';last=null;editorState();resetResults()};
-document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([SAMPLE],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orden_biomant.dsl';a.click();URL.revokeObjectURL(a.href)};
-const drop=document.getElementById('drop'),fileInput=document.getElementById('fileInput');
-function loadFile(f){if(!f)return;if(f.size>2*1024*1024){alert('El archivo supera 2 MB.');return}const ext=(f.name.split('.').pop()||'').toLowerCase();if(!['txt','dsl'].includes(ext)){alert('Usa un archivo .txt o .dsl');return}const r=new FileReader();r.onload=()=>{editor.value=String(r.result);document.getElementById('fileName').textContent=f.name;document.getElementById('fileMeta').textContent=`${(f.size/1024).toFixed(1)} KB`;document.getElementById('fileInfo').classList.add('show');editorState()};r.readAsText(f,'UTF-8')}
-fileInput.onchange=e=>loadFile(e.target.files[0]);['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));document.getElementById('removeFile').onclick=()=>{fileInput.value='';document.getElementById('fileInfo').classList.remove('show')};
-function normalized(d){return `OT {\n  EQUIPO ${d.equipo||''}\n  TIPO ${d.tipo||''}\n  PRIORIDAD ${d.prioridad||''}\n  ACCION ${d.accion||''}\n  FECHA ${d.fecha||''}\n  TECNICO ${d.tecnico||''}\n}`}
-function renderTokens(tokens){let h='<table><thead><tr><th>#</th><th>Token</th><th>Lexema</th><th>Línea:columna</th><th>Estado</th></tr></thead><tbody>';tokens.forEach((t,i)=>h+=`<tr><td>${i+1}</td><td><span class="tok ${t.ok?'':'bad'}">${esc(t.token)}</span></td><td><code>${esc(t.lexeme)}</code></td><td>${t.line||''}:${t.column||''}</td><td>${t.ok?'Aceptado':`Error; se esperaba ${esc(t.expected||'un token válido')}`}</td></tr>`);h+='</tbody></table>';document.getElementById('tokenTable').innerHTML=h}
-function setK(id,label,ok){const e=document.getElementById(id);e.className='kpi '+(ok?'ok':'bad');e.querySelector('strong').textContent=label}
-function resetResults(){for(const id of ['kLex','kSyn','kSem']){const e=document.getElementById(id);e.className='kpi';e.querySelector('strong').textContent='Pendiente'}const o=document.getElementById('kOut');o.className='kpi';o.querySelector('strong').textContent='Sin ejecutar';document.getElementById('resultStatus').className='status';document.getElementById('resultStatus').textContent='Ejecuta el análisis desde la pestaña Caso.';document.getElementById('normalized').textContent='Sin resultado.';document.getElementById('translation').textContent='Sin traducción.';document.getElementById('transPreview').textContent='Sin traducción.';document.getElementById('tokenTable').innerHTML='<div class="status">Sin análisis.</div>';document.getElementById('derivation').textContent='Sin análisis.';document.getElementById('syntaxTree').textContent='Sin árbol.';document.getElementById('semanticTree').textContent='Sin análisis.'}
-function actualTree(n){if(!n)return 'No generado.';return '<span class="node">'+esc(n.label)+'</span>'+(n.children.length?'<div class="branch">'+n.children.map(actualTree).join('<br>')+'</div>':'')}
-async function runAnalysis(){const txt=editor.value;try{const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});if(!res.ok)throw Error('Respuesta HTTP '+res.status);last=await res.json();const r=last;renderTokens(r.tokens);const lex=r.stage!=='lexico',syn=lex&&r.stage!=='sintactico',ok=r.stage==='valido';setK('kLex',lex?'Correcto':'Error',lex);setK('kSyn',!lex?'No ejecutado':syn?'Correcto':'Error',syn);setK('kSem',!syn?'No ejecutado':ok?'Correcto':'Error',ok);setK('kOut',ok?'Orden válida':'Orden rechazada',ok);const rs=document.getElementById('resultStatus');rs.className='status '+(ok?'ok':'bad');rs.textContent=ok?'Orden válida en simulación; no registra una orden hospitalaria real.':r.errors.join(' | ');document.getElementById('normalized').textContent=ok?normalized(r.data):'Sin orden válida.';document.getElementById('derivation').textContent=r.derivation||'No generado.';document.getElementById('syntaxTree').innerHTML=actualTree(r.tree);document.getElementById('semanticTree').innerHTML=actualTree(r.ast);updateTranslation();setView('result')}catch(e){last=null;resetResults();document.getElementById('editorStatus').textContent='Inicia server.py y abre http://127.0.0.1:8000. '+e.message}}
-function updateTranslation(){let t='Sin traducción por errores.';if(last&&last.stage==='valido'){t=document.getElementById('format').value==='sql'?last.sql+'\nParámetros: '+JSON.stringify(last.params):last.json}document.getElementById('translation').textContent=t;document.getElementById('transPreview').textContent=t}
-document.getElementById('analyzeBtn').onclick=runAnalysis;document.getElementById('refreshOut').onclick=updateTranslation;document.getElementById('format').onchange=updateTranslation;document.getElementById('copyOut').onclick=async()=>{const t=document.getElementById('translation').textContent;if(!t||t.startsWith('Sin '))return;try{await navigator.clipboard.writeText(t);alert('Salida copiada.')}catch{alert('No se pudo copiar automáticamente.')}};document.getElementById('printBtn').onclick=()=>window.print();
-editor.value=SAMPLE;editorState();resetResults();
-async function showMachines(){try{const all=await (await fetch('/automatas.json')).json();const host=document.createElement('div');host.className='rule';host.innerHTML='<b>Autómatas de los seis patrones (construcción por subconjuntos)</b><select id="machineToken"></select> <select id="machineType"><option value="nfa">AFND</option><option value="dfa">AFD</option></select><div id="machineInfo" class="tableWrap"></div>';document.getElementById('pane-lex').append(host);const tok=host.querySelector('#machineToken'),typ=host.querySelector('#machineType');Object.keys(all).forEach(k=>tok.add(new Option(k,k)));function display(){const m=all[tok.value][typ.value],g={};for(const [a,c,b] of m.edges){const k=a+':'+b;(g[k]??=[]).push(c||'ε')}host.querySelector('#machineInfo').innerHTML='<p>Inicial q0; finales '+m.finals.map(i=>'q'+i).join(', ')+'; '+m.states+' estados. Símbolos fuera del alfabeto: rechazo.</p><table><tr><th>Origen</th><th>Símbolos</th><th>Destino</th></tr>'+Object.entries(g).map(([k,v])=>'<tr><td>q'+k.split(':')[0]+'</td><td>'+esc(v.join(' '))+'</td><td>q'+k.split(':')[1]+'</td></tr>').join('')+'</table>'}tok.onchange=typ.onchange=display;display()}catch(e){}}
-showMachines();
+const SAMPLE = `OT {
+  CODIGO_ORDEN OT-2026-0081
+  SOLICITUD SOL-2026-0042
+  SERVICIO UCI_ADULTOS
+  UBICACION "Pabellón B, piso 2, box 04"
+  REPORTANTE PER-103
+  FECHA_REPORTE 2026-11-26
+  HORA_REPORTE 09:35
+  EQUIPO EQ-VEN-023
+  FALLA "La pantalla permanece en negro al encender"
+  MOMENTO_FALLA "Durante la revisión previa al uso"
+  ESTADO_EQUIPO NO_DISPONIBLE
+  CONTACTO 214
+  TIPO CORRECTIVO
+  PRIORIDAD ALTA
+  ACCION INSPECCIONAR
+  FECHA 2026-11-26
+  HORA 10:05
+  TECNICO TEC-014
+}`;
+
+const SAMPLE_WITH_ALARM = SAMPLE.replace(
+  '  ESTADO_EQUIPO NO_DISPONIBLE',
+  '  ESTADO_EQUIPO NO_DISPONIBLE\n  ALARMA "E-17"'
+);
+
+const editor = document.getElementById('editor');
+let last = null;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function setView(v) {
+  document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.navBtn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+}
+
+document.querySelectorAll('.navBtn').forEach(b => b.onclick = () => setView(b.dataset.view));
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('pane-' + b.dataset.pane).classList.add('active');
+});
+
+function editorState() {
+  syncLineNumbers();
+  const t = editor.value.trim();
+  const e = document.getElementById('editorStatus');
+  e.className = 'status' + (t ? ' ok' : '');
+  e.textContent = t ? `${editor.value.split(/\r?\n/).length} líneas listas para analizar.` : 'Esperando una orden.';
+}
+
+editor.addEventListener('input', editorState);
+document.getElementById('sampleBtn').onclick = () => { editor.value = SAMPLE; editorState(); };
+document.getElementById('sampleAlarmBtn').onclick = () => { editor.value = SAMPLE_WITH_ALARM; editorState(); };
+document.getElementById('clearBtn').onclick = () => { editor.value = ''; last = null; editorState(); resetResults(); };
+document.getElementById('downloadBtn').onclick = () => {
+  const b = new Blob([SAMPLE], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'orden_biomant.dsl';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('fileInput');
+function loadFile(f) {
+  if (!f) return;
+  if (f.size > 2 * 1024 * 1024) { alert('El archivo supera 2 MB.'); return; }
+  const ext = (f.name.split('.').pop() || '').toLowerCase();
+  if (!['txt', 'dsl'].includes(ext)) { alert('Usa un archivo .txt o .dsl'); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    editor.value = String(r.result);
+    document.getElementById('fileName').textContent = f.name;
+    document.getElementById('fileMeta').textContent = `(${(f.size / 1024).toFixed(1)} KB)`;
+    document.getElementById('fileInfo').classList.add('show');
+    editorState();
+  };
+  r.readAsText(f, 'UTF-8');
+}
+fileInput.onchange = e => loadFile(e.target.files[0]);
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+drop.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+document.getElementById('removeFile').onclick = () => { fileInput.value = ''; document.getElementById('fileInfo').classList.remove('show'); };
+
+function renderTokens(tokens) {
+  if (!tokens || !tokens.length) {
+    document.getElementById('tokenTable').innerHTML = '<div class="status" style="margin:0;border:0">No se reconocieron tokens.</div>';
+    return;
+  }
+  let h = '<table><thead><tr><th>#</th><th>Token</th><th>Lexema</th><th>Línea:col</th><th>Estado</th></tr></thead><tbody>';
+  tokens.forEach((t, i) => {
+    h += `<tr><td>${i + 1}</td><td><span class="tok ${t.ok ? '' : 'bad'}">${esc(t.token)}</span></td><td><code>${esc(t.lexeme)}</code></td><td>${t.line || ''}:${t.column || ''}</td><td>${t.ok ? '<span class="badge ok">Aceptado</span>' : `<span class="badge bad">Error</span> Se esperaba ${esc(t.expected || 'un token válido')}`}</td></tr>`;
+  });
+  h += '</tbody></table>';
+  document.getElementById('tokenTable').innerHTML = h;
+}
+
+function renderSemanticRules(rules) {
+  if (!rules || !rules.length) {
+    document.getElementById('semanticRulesBox').innerHTML = '<div class="status" style="margin:0">Sin evaluación semántica.</div>';
+    return;
+  }
+  let h = '<div class="tableWrap"><table><thead><tr><th>Campo</th><th>Regla</th><th>Estado</th><th>Detalle</th></tr></thead><tbody>';
+  rules.forEach(rule => {
+    h += `<tr><td><code>${esc(rule.field)}</code></td><td>${esc(rule.label)}</td><td><span class="badge ${rule.ok ? 'ok' : 'bad'}">${rule.ok ? 'Cumplida' : 'Fallida'}</span></td><td>${esc(rule.detail)}</td></tr>`;
+  });
+  h += '</tbody></table></div>';
+  document.getElementById('semanticRulesBox').innerHTML = h;
+}
+
+function renderErrorDetails(details) {
+  const box = document.getElementById('errorDetailBox');
+  if (!details || !details.length) {
+    box.innerHTML = '';
+    return;
+  }
+  let h = '<div class="subTitle">Detalle de errores detectados</div><div class="tableWrap"><table><thead><tr><th>Fase</th><th>Campo</th><th>Posición</th><th>Causa</th></tr></thead><tbody>';
+  details.forEach(d => {
+    const pos = d.line ? `Línea ${d.line}, col. ${d.column}` : 'Evaluación semántica';
+    h += `<tr><td><span class="badge bad">${esc(d.phase)}</span></td><td><code>${esc(d.field)}</code></td><td>${esc(pos)}</td><td>${esc(d.cause)}</td></tr>`;
+  });
+  h += '</tbody></table></div>';
+  box.innerHTML = h;
+}
+
+function setK(id, label, state) {
+  const e = document.getElementById(id);
+  e.className = 'kpi' + (state === 'ok' ? ' ok' : state === 'bad' ? ' bad' : '');
+  e.querySelector('strong').textContent = label;
+}
+
+function actualTree(n) {
+  if (!n) return 'No generado.';
+  return n.children && n.children.length
+    ? '<details open><summary><span class="node">' + esc(n.label) + '</span></summary><div class="branch">' + n.children.map(actualTree).join('') + '</div></details>'
+    : '<div><span class="node">' + esc(n.label) + '</span></div>';
+}
+
+function resetResults() {
+  for (const id of ['kLex', 'kSyn', 'kSem']) setK(id, 'Pendiente', '');
+  setK('kOut', 'Sin ejecutar', '');
+  const rs = document.getElementById('resultStatus');
+  rs.className = 'status';
+  rs.textContent = 'Ejecuta el análisis desde la pestaña «A) Caso y entrada».';
+  const pn = document.getElementById('phaseNotice');
+  pn.className = 'status';
+  pn.textContent = 'Ejecuta un análisis para ver los resultados internos. Las fases completadas permanecen visibles aunque falle una fase posterior.';
+  document.getElementById('errorDetailBox').innerHTML = '';
+  document.getElementById('analyzedOrderBox').textContent = 'Sin orden analizada.';
+  document.getElementById('translation').textContent = 'Sin traducción.';
+  document.getElementById('transPreview').textContent = 'Sin traducción.';
+  document.getElementById('sqlParamsWrap').style.display = 'none';
+  document.getElementById('sqlParamsBox').textContent = '';
+  document.getElementById('tokenTable').innerHTML = '<div class="status" style="margin:0;border:0">Sin análisis.</div>';
+  document.getElementById('derivation').textContent = 'Sin análisis.';
+  document.getElementById('syntaxTree').textContent = 'Sin árbol.';
+  document.getElementById('semanticRulesBox').innerHTML = '<div class="status" style="margin:0">Sin análisis.</div>';
+  document.getElementById('semanticTree').textContent = 'Sin análisis.';
+}
+
+async function runAnalysis() {
+  const txt = editor.value;
+  try {
+    const res = await fetch('/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: txt }),
+    });
+    if (!res.ok) throw Error('Respuesta HTTP ' + res.status);
+    last = await res.json();
+    rememberAnalysis(txt, last.stage);
+    const r = last;
+
+    const lexOk = r.stage !== 'lexico';
+    const synOk = lexOk && r.stage !== 'sintactico';
+    const semOk = r.stage === 'valido';
+
+    setK('kLex', lexOk ? 'Correcto' : 'Error', lexOk ? 'ok' : 'bad');
+    setK('kSyn', !lexOk ? 'No ejecutado' : synOk ? 'Correcto' : 'Error', !lexOk ? '' : synOk ? 'ok' : 'bad');
+    setK('kSem', !synOk ? 'No ejecutado' : semOk ? 'Correcto' : 'Error', !synOk ? '' : semOk ? 'ok' : 'bad');
+    setK('kOut', semOk ? 'Orden válida' : 'Orden rechazada', semOk ? 'ok' : 'bad');
+
+    const rs = document.getElementById('resultStatus');
+    rs.className = 'status ' + (semOk ? 'ok' : 'bad');
+    rs.textContent = semOk
+      ? 'Orden válida en simulación. Lista para registro en JSON y SQL parametrizado.'
+      : 'Validación detenida: corrige los errores señalados y vuelve a analizar. Traducción bloqueada.';
+
+    const pn = document.getElementById('phaseNotice');
+    pn.className = 'status ' + (semOk ? 'ok' : 'warn');
+    pn.textContent = semOk
+      ? 'Todas las fases (léxico, sintáctico, semántico y traducción) se completaron correctamente.'
+      : `Fases completadas: ${r.completed_phases.length ? r.completed_phases.join(' → ') : 'ninguna'}. Error detenido en fase ${r.stage}. Se conservan visibles los resultados de las fases previas.`;
+
+    renderErrorDetails(r.error_details);
+    renderTokens(r.tokens);
+
+    document.getElementById('derivation').textContent =
+      r.derivation || (lexOk ? 'No generada por error sintáctico. Revisa los tokens en la pestaña 3.1.' : 'No ejecutado por error léxico.');
+    document.getElementById('syntaxTree').innerHTML =
+      r.tree ? actualTree(r.tree) : (lexOk ? '<div class="status bad" style="margin:0">No generado por error sintáctico.</div>' : '<div class="status" style="margin:0">No ejecutado por error léxico.</div>');
+
+    if (r.semantic_rules && r.semantic_rules.length) {
+      renderSemanticRules(r.semantic_rules);
+    } else {
+      document.getElementById('semanticRulesBox').innerHTML =
+        `<div class="status" style="margin:0">${!lexOk ? 'No ejecutado por error léxico.' : 'No ejecutado por error sintáctico.'}</div>`;
+    }
+
+    document.getElementById('semanticTree').innerHTML =
+      r.ast ? actualTree(r.ast) : `<div class="status" style="margin:0">${!lexOk ? 'No ejecutado por error léxico.' : 'No ejecutado por error sintáctico.'}</div>`;
+
+    document.getElementById('analyzedOrderBox').textContent = txt.trim() ? txt : '(Entrada vacía)';
+    document.getElementById('printTimestamp').textContent = 'Generado el ' + new Date().toLocaleString('es-PE');
+
+    updateTranslation();
+    setView('result');
+  } catch (e) {
+    last = null;
+    resetResults();
+    document.getElementById('editorStatus').className = 'status bad';
+    document.getElementById('editorStatus').textContent = 'No se pudo conectar con el analizador (/analyze). ' + e.message;
+  }
+}
+
+function updateTranslation() {
+  const fmt = document.getElementById('format').value;
+  const paramsWrap = document.getElementById('sqlParamsWrap');
+  const paramsBox = document.getElementById('sqlParamsBox');
+
+  if (last && last.stage === 'valido') {
+    if (fmt === 'sql') {
+      document.getElementById('translation').textContent = last.sql;
+      document.getElementById('transPreview').textContent = last.sql + '\n\nParámetros:\n' + JSON.stringify(last.params, null, 2);
+      paramsWrap.style.display = 'block';
+      paramsBox.textContent = JSON.stringify(last.params, null, 2);
+    } else {
+      document.getElementById('translation').textContent = last.json;
+      document.getElementById('transPreview').textContent = last.json;
+      paramsWrap.style.display = 'none';
+      paramsBox.textContent = '';
+    }
+  } else {
+    const msg = last
+      ? 'Traducción bloqueada por errores en la fase ' + last.stage + '. Corrige la entrada y vuelve a analizar.'
+      : 'Sin traducción.';
+    document.getElementById('translation').textContent = msg;
+    document.getElementById('transPreview').textContent = msg;
+    paramsWrap.style.display = 'none';
+    paramsBox.textContent = '';
+  }
+}
+
+document.getElementById('analyzeBtn').onclick = runAnalysis;
+document.getElementById('refreshOut').onclick = updateTranslation;
+document.getElementById('format').onchange = updateTranslation;
+document.getElementById('copyOut').onclick = async () => {
+  if (!last || last.stage !== 'valido') { alert('No hay traducción válida para copiar.'); return; }
+  const t = document.getElementById('format').value === 'sql'
+    ? last.sql + '\nParámetros: ' + JSON.stringify(last.params)
+    : last.json;
+  try { await navigator.clipboard.writeText(t); alert('Salida copiada al portapapeles.'); }
+  catch { alert('No se pudo copiar automáticamente.'); }
+};
+document.getElementById('printBtn').onclick = () => {
+  document.getElementById('printTimestamp').textContent = 'Generado el ' + new Date().toLocaleString('es-PE');
+  window.print();
+};
+
+function formatSymbols(syms) {
+  if (syms.length > 20) {
+    return `${syms.slice(0, 6).join(' ')} ... (${syms.length} símbolos del alfabeto)`;
+  }
+  return syms.join(' ');
+}
+
+async function initAutomataAndRules() {
+  try {
+    const all = await (await fetch('/automatas.json', { cache: 'no-store' })).json();
+
+    let rulesHtml = '<table><thead><tr><th>Tipo de token</th><th>Campos</th><th>Ejemplo</th><th>Expresión regular</th><th>Notación por conjuntos</th></tr></thead><tbody>';
+    Object.values(all).forEach(spec => {
+      rulesHtml += `<tr>
+        <td><span class="tok">${esc(spec.token)}</span></td>
+        <td>${spec.shared_by.map(f => `<code>${esc(f)}</code>`).join(', ')}</td>
+        <td><code>${esc(spec.example)}</code></td>
+        <td><code>${esc(spec.regex)}</code></td>
+        <td><code>${esc(spec.set_notation)}</code></td>
+      </tr>`;
+    });
+    rulesHtml += '</tbody></table>';
+    document.getElementById('lexRulesTable').innerHTML = rulesHtml;
+
+    const tok = document.getElementById('machineToken');
+    const typ = document.getElementById('machineType');
+    Object.keys(all).forEach(k => tok.add(new Option(`${k} (${all[k].shared_by.join(', ')})`, k)));
+
+    function displayMachine() {
+      const spec = all[tok.value];
+      const m = spec[typ.value];
+      renderMachineExplorer(spec, typ.value);
+      const grouped = {};
+      for (const [a, c, b] of m.edges) {
+        const key = a + ':' + b;
+        (grouped[key] ??= []).push(c || 'ε');
+      }
+      document.getElementById('machineMeta').innerHTML =
+        `<b>Token:</b> <code>${esc(spec.token)}</code> · <b>Compartido por:</b> ${spec.shared_by.map(f => `<code>${esc(f)}</code>`).join(', ')} · <b>Inicial:</b> q0 · <b>Finales:</b> ${m.finals.map(i => 'q' + i).join(', ')} · <b>Estados:</b> ${m.states}`;
+
+      let tbl = '<table><thead><tr><th>Origen</th><th>Símbolos</th><th>Destino</th></tr></thead><tbody>';
+      Object.entries(grouped).forEach(([k, syms]) => {
+        const [from, to] = k.split(':');
+        tbl += `<tr><td>q${from}</td><td><code>${esc(formatSymbols(syms))}</code></td><td>q${to}</td></tr>`;
+      });
+      tbl += '</tbody></table>';
+      document.getElementById('machineInfo').innerHTML = tbl;
+
+      document.getElementById('jflapStatus').innerHTML = `
+        <div class="grid2">
+          <div class="rule">
+            <b>Cadenas preparadas para JFLAP</b>
+            <div><b>Válidas:</b> ${spec.jflap_cases.valid.map(v => `<code>${esc(v)}</code>`).join(' · ')}</div>
+            <div style="margin-top:4px"><b>Inválidas:</b> ${spec.jflap_cases.invalid.map(v => `<code>${esc(v)}</code>`).join(' · ')}</div>
+          </div>
+          <div class="rule">
+            <b>Estado de verificación (.jff)</b>
+            <div><b>Archivo:</b> <code>${esc(spec.jflap_files[typ.value])}</code></div>
+            <div style="margin-top:4px"><span class="badge ok">Verificado</span> ${esc(spec.verification.python_dfa)}</div>
+            <div style="margin-top:4px"><span class="badge warn">Pendiente</span> ${esc(spec.verification.jflap_gui)}</div>
+          </div>
+        </div>`;
+    }
+
+    tok.onchange = typ.onchange = displayMachine;
+    displayMachine();
+  } catch (e) {
+    document.getElementById('lexRulesTable').innerHTML = '<div class="status bad" style="margin:0;border:0">No se pudo cargar automatas.json.</div>';
+  }
+}
+
+editor.value = SAMPLE;
+editorState();
+resetResults();
+initAutomataAndRules();
 </script>
 </body>
 </html>
