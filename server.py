@@ -4,7 +4,8 @@ import os,json
 from engine import analyze
 class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
-        if self.path!='/analyze': self.send_error(404);return
+        # Vercel rewrites /analyze to /api/analyze; accept both entry paths.
+        if self.path not in ('/analyze', '/api/analyze'): self.send_error(404);return
         try:
             n=int(self.headers.get('Content-Length','0'))
             if n<0 or n>8*1024*1024: self.send_error(413);return
