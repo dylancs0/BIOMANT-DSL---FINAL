@@ -27,9 +27,10 @@ class StaticCacheTests(unittest.TestCase):
         for path in ('index.html', 'demo.js', 'demo.css'):
             with self.subTest(path=path):
                 with urlopen(self.base + '/' + path) as response:
-                    stamp = response.headers['Last-Modified']
+                    self.assertIsNone(response.headers['Last-Modified'])
+                    self.assertIsNone(response.headers['ETag'])
                     expected = response.read()
-                request = Request(self.base + '/' + path, headers={'If-Modified-Since': stamp})
+                request = Request(self.base + '/' + path, headers={'If-Modified-Since': 'Wed, 01 Jan 2098 00:00:00 GMT'})
                 with urlopen(request) as response:
                     self.assertEqual(response.status, 200)
                     self.assertEqual(response.headers['Cache-Control'], 'no-store')

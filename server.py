@@ -14,6 +14,13 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
+    def send_header(self, keyword, value):
+        # Also remove validators from the response: Vercel can apply its own
+        # conditional-response processing after the Python handler returns.
+        if keyword.lower() in ('last-modified', 'etag'):
+            return
+        super().send_header(keyword, value)
+
     def do_POST(self):
         # Vercel rewrites /analyze to /api/analyze; accept both entry paths.
         if self.path not in ('/analyze', '/api/analyze'): self.send_error(404);return
