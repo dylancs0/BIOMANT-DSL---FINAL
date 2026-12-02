@@ -541,6 +541,7 @@ details.fold[open] summary{margin-bottom:8px}
             </figure>
           </div>
           <p class="equipment-note">Fotografías de referencia. Los códigos pertenecen al catálogo simulado del proyecto.</p>
+          <div id="equipmentDetail" class="equipment-detail" hidden aria-live="polite"></div>
           <details class="photo-credits">
             <summary>Créditos de las fotografías</summary>
             <ul>
@@ -591,6 +592,7 @@ details.fold[open] summary{margin-bottom:8px}
       </div>
       <div id="resultStatus" class="status">Ejecuta el análisis desde la pestaña «A) Caso y entrada».</div>
       <div id="errorDetailBox" class="mt10"></div>
+      <div id="orderCard" class="order-card" hidden></div>
     </div>
   </div>
 
@@ -789,8 +791,8 @@ P:
 </main>
 </div>
 
-<link rel="stylesheet" href="/demo.css">
-<script src="/demo.js"></script>
+<link rel="stylesheet" href="/demo.css?v=equipment-cards-1">
+<script src="/demo.js?v=equipment-cards-1"></script>
 <script>
 const SAMPLE = `OT {
   CODIGO_ORDEN OT-2026-0081
@@ -938,6 +940,7 @@ function actualTree(n) {
 }
 
 function resetResults() {
+  renderOrderCard(null);
   for (const id of ['kLex', 'kSyn', 'kSem']) setK(id, 'Pendiente', '');
   setK('kOut', 'Sin ejecutar', '');
   const rs = document.getElementById('resultStatus');
@@ -961,6 +964,7 @@ function resetResults() {
 }
 
 async function runAnalysis() {
+  renderOrderCard(null);
   const txt = editor.value;
   try {
     const res = await fetch('/analyze', {
@@ -972,6 +976,7 @@ async function runAnalysis() {
     last = await res.json();
     rememberAnalysis(txt, last.stage);
     const r = last;
+    renderOrderCard(r);
 
     const lexOk = r.stage !== 'lexico';
     const synOk = lexOk && r.stage !== 'sintactico';

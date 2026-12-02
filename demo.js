@@ -1,4 +1,69 @@
 /* Demo helpers: no external libraries, the same automata as the JFLAP exports. */
+const EQUIPMENT_PHOTOS = {
+  'EQ-VEN-023': {name:'Ventilador mecánico', image:'ventilador.jpg'},
+  'EQ-MON-001': {name:'Monitor de signos vitales', image:'monitor.jpg'},
+  'EQ-BOM-002': {name:'Bomba de infusión', image:'bomba-infusion.jpg'}
+};
+
+function renderOrderCard(result) {
+  const card = document.getElementById('orderCard');
+  card.replaceChildren();
+  card.hidden = !result || result.stage !== 'valido';
+  if (card.hidden) return;
+  const order = JSON.parse(result.json).orden_mantenimiento;
+  const equipment = EQUIPMENT_PHOTOS[order.equipo];
+  const heading = document.createElement('h3');
+  heading.textContent = 'Orden de trabajo · ' + order.codigo_orden;
+  const badge = document.createElement('span'); badge.className = 'badge ok';
+  badge.textContent = 'Validada · simulación';
+  card.append(heading, badge);
+  if (equipment) {
+    const image = document.createElement('img'); image.src = 'assets/equipos/' + equipment.image;
+    image.alt = 'Fotografía de referencia: ' + equipment.name;
+    card.append(image);
+  }
+  const fields = [['Equipo', equipment ? equipment.name + ' · ' + order.equipo : order.equipo], ['Falla reportada',order.falla], ['Estado del equipo',order.estado_equipo], ['Prioridad',order.prioridad], ['Acción',order.accion], ['Técnico',order.tecnico], ['Programación',order.fecha + ' · ' + order.hora], ['Servicio',order.servicio], ['Ubicación',order.ubicacion]];
+  if (order.alarma) fields.push(['Alarma',order.alarma]);
+  const list = document.createElement('dl');
+  for (const [label,value] of fields) {
+    const item = document.createElement('div');
+    const term = document.createElement('dt'); term.textContent = label;
+    const detail = document.createElement('dd'); detail.textContent = value;
+    item.append(term,detail); list.append(item);
+  }
+  card.append(list);
+  const note = document.createElement('p'); note.textContent = 'Lista para exportar. Esta validación no registra la orden en un sistema hospitalario. Créditos de las fotografías en «A) Caso y entrada».';
+  card.append(note);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.equipment-photo').forEach(figure => {
+    const code = figure.querySelector('code').textContent;
+    const equipment = EQUIPMENT_PHOTOS[code];
+    const button = document.createElement('button'); button.className = 'btn equipment-select';
+    button.textContent = 'Seleccionar'; button.setAttribute('aria-label', 'Seleccionar ' + equipment.name);
+    button.setAttribute('aria-pressed','false');
+    button.onclick = () => {
+      document.querySelectorAll('.equipment-select').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      const detail = document.getElementById('equipmentDetail'); detail.hidden = false; detail.replaceChildren();
+      const title = document.createElement('strong'); title.textContent = equipment.name;
+      const info = document.createElement('p'); info.textContent = code + ' · Equipo del catálogo simulado';
+      const use = document.createElement('button'); use.className = 'btn primary'; use.textContent = 'Usar en mi orden';
+      use.onclick = () => {
+        const text = editor.value.trim() ? editor.value : SAMPLE;
+        if (!/^\s*EQUIPO\s+\S+/m.test(text)) {
+          info.textContent = 'Añade el campo EQUIPO a tu orden para poder asignar este código.'; return;
+        }
+        editor.value = text.replace(/^(\s*EQUIPO\s+)\S+/m, (_, prefix) => prefix + code);
+        last = null; resetResults(); editorState(); syncLineNumbers();
+        info.textContent = code + ' asignado. Revisa la falla y los demás campos antes de analizar.';
+        editor.focus();
+      };
+      detail.append(title,info,use);
+    };
+    figure.querySelector('figcaption').append(button);
+  });
+});
 function syncLineNumbers() {
   const input = document.getElementById('editor');
   const gutter = document.getElementById('lineNumbers');
