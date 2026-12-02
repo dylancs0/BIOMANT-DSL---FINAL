@@ -12,3 +12,14 @@
 .history-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 0}
 .history-row span{overflow-wrap:anywhere}.workspace>*,.card{min-width:0}
 @media print{.machine-controls,#historyList,#clearHistory{display:none!important}}
+.navLink{color:white;padding:7px 14px;text-decoration:none;font-weight:600;border-radius:6px}.navLink:hover{background:rgba(255,255,255,.14)}
+@media print{
+  @page{size:A4;margin:15mm}
+  header{display:none}
+  .section{break-inside:auto;overflow:visible}
+  .outputGrid{display:block}
+  .codebox,.tableWrap{max-height:none!important;height:auto!important;overflow:visible!important;white-space:pre-wrap;overflow-wrap:anywhere}
+  .codebox{font-size:10pt}
+  .sectionTitle,.subTitle{break-after:avoid}
+  tr{break-inside:avoid}thead{display:table-header-group}
+}

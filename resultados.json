@@ -5,7 +5,7 @@
       "id": "V01",
       "expected": "valido",
       "observed": "valido",
-      "ms": 1.988,
+      "ms": 2.13,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
       "error_details": [],
@@ -15,7 +15,7 @@
       "id": "V02",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.675,
+      "ms": 1.009,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  ALARMA \"E-17\"\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
       "error_details": [],
@@ -25,7 +25,7 @@
       "id": "V03",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.673,
+      "ms": 0.932,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO PREVENTIVO\n  PRIORIDAD BAJA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
       "error_details": [],
@@ -35,7 +35,7 @@
       "id": "V04",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.614,
+      "ms": 0.693,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-MON-001\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 09:35\n  TECNICO TEC-001\n}",
       "errors": [],
       "error_details": [],
@@ -45,7 +45,7 @@
       "id": "V05",
       "expected": "valido",
       "observed": "valido",
-      "ms": 0.61,
+      "ms": 0.599,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2024-02-29\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2024-02-29\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [],
       "error_details": [],
@@ -55,7 +55,7 @@
       "id": "L01",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.202,
+      "ms": 0.196,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-26-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Léxico (SOLICITUD): Lexema o carácter no reconocido \"SOL-26-0042\" en línea 3, columna 13; se esperaba un valor válido para SOLICITUD."
@@ -75,7 +75,7 @@
       "id": "L02",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.114,
+      "ms": 0.112,
       "input": "OT {\n  CODIGO_ORDEN OT-26-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Léxico (CODIGO_ORDEN): Lexema o carácter no reconocido \"OT-26-0081\" en línea 2, columna 16; se esperaba un valor válido para CODIGO_ORDEN."
@@ -115,7 +115,7 @@
       "id": "L04",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.173,
+      "ms": 0.172,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD URGENTE\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Léxico (PRIORIDAD): Lexema o carácter no reconocido \"URGENTE\" en línea 15, columna 13; se esperaba un valor válido para PRIORIDAD."
@@ -135,7 +135,7 @@
       "id": "L05",
       "expected": "lexico",
       "observed": "lexico",
-      "ms": 0.199,
+      "ms": 0.208,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-14\n}",
       "errors": [
         "Léxico (TECNICO): Lexema o carácter no reconocido \"TEC-14\" en línea 19, columna 11; se esperaba un valor válido para TECNICO."
@@ -175,7 +175,7 @@
       "id": "S01",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.454,
+      "ms": 0.317,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Sintáctico (FALLA): Falta el campo obligatorio FALLA o aparece fuera de orden antes de MOMENTO_FALLA (línea 10, columna 3)."
@@ -195,7 +195,7 @@
       "id": "S02",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.4,
+      "ms": 0.35,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  ACCION INSPECCIONAR\n  PRIORIDAD ALTA\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Sintáctico (PRIORIDAD): Falta el campo obligatorio PRIORIDAD o aparece fuera de orden antes de ACCION (línea 15, columna 3)."
@@ -215,7 +215,7 @@
       "id": "S03",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.305,
+      "ms": 0.31,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Sintáctico (EQUIPO): El campo EQUIPO está duplicado o fuera de orden en línea 10, columna 3; se esperaba FALLA."
@@ -235,7 +235,7 @@
       "id": "S04",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.384,
+      "ms": 0.403,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n",
       "errors": [
         "Sintáctico (Orden (})): Entrada incompleta en línea 19, columna 11; se esperaba Llave de cierre }."
@@ -255,7 +255,7 @@
       "id": "S05",
       "expected": "sintactico",
       "observed": "sintactico",
-      "ms": 0.426,
+      "ms": 0.424,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n} OT",
       "errors": [
         "Sintáctico (OT): Falta o es inválido el valor de OT en línea 20, columna 3; se esperaba Fin de la orden y se encontró \"OT\"."
@@ -275,7 +275,7 @@
       "id": "M01",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.559,
+      "ms": 0.578,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 09:20\n  TECNICO TEC-014\n}",
       "errors": [
         "Semántico (FECHA / HORA): La fecha y hora de la orden (2026-11-26 09:20) es anterior al reporte (2026-11-26 09:35)."
@@ -295,7 +295,7 @@
       "id": "M02",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.577,
+      "ms": 0.676,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-02-30\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Semántico (FECHA_REPORTE): La fecha de reporte 2026-02-30 no existe en el calendario."
@@ -315,7 +315,7 @@
       "id": "M03",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.554,
+      "ms": 0.803,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 25:99\n  TECNICO TEC-014\n}",
       "errors": [
         "Semántico (HORA): La hora de orden 25:99 no es válida en formato de 24 horas."
@@ -335,7 +335,7 @@
       "id": "M04",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.56,
+      "ms": 0.602,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-XYZ-999\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Semántico (EQUIPO): El equipo EQ-XYZ-999 no existe en el catálogo simulado."
@@ -355,7 +355,7 @@
       "id": "M05",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.543,
+      "ms": 0.621,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-103\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-999\n}",
       "errors": [
         "Semántico (TECNICO): El técnico TEC-999 no existe en el catálogo simulado."
@@ -375,7 +375,7 @@
       "id": "M06",
       "expected": "semantico",
       "observed": "semantico",
-      "ms": 0.546,
+      "ms": 0.56,
       "input": "OT {\n  CODIGO_ORDEN OT-2026-0081\n  SOLICITUD SOL-2026-0042\n  SERVICIO UCI_ADULTOS\n  UBICACION \"Pabellón B, piso 2, box 04\"\n  REPORTANTE PER-999\n  FECHA_REPORTE 2026-11-26\n  HORA_REPORTE 09:35\n  EQUIPO EQ-VEN-023\n  FALLA \"La pantalla permanece en negro al encender\"\n  MOMENTO_FALLA \"Durante la revisión previa al uso\"\n  ESTADO_EQUIPO NO_DISPONIBLE\n  CONTACTO 214\n  TIPO CORRECTIVO\n  PRIORIDAD ALTA\n  ACCION INSPECCIONAR\n  FECHA 2026-11-26\n  HORA 10:05\n  TECNICO TEC-014\n}",
       "errors": [
         "Semántico (REPORTANTE): El reportante PER-999 no existe en el catálogo simulado."
@@ -392,6 +392,6 @@
       "sqlite": false
     }
   ],
-  "large_ms": 9.753,
+  "large_ms": 10.438,
   "large_stage": "valido"
 }

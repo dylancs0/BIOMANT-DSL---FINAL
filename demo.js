@@ -109,7 +109,8 @@ function machineGraph(machine) {
 function renderMachineExplorer(spec, kind) {
   const box = document.getElementById('machineExplorer'), machine = spec[kind];
   box.innerHTML = `<div class="btnRow"><a class="btn" download href="/${esc(spec.jflap_files.nfa)}">Descargar AFND (.jff)</a><a class="btn" download href="/${esc(spec.jflap_files.dfa)}">Descargar AFD (.jff)</a></div>
-    <p>14 tipos de token · 28 archivos JFLAP. Flecha de entrada: q0. Doble círculo: estado final. Color: estados activos. ε no consume un carácter. Desplaza el diagrama para recorrerlo; la tabla muestra todos los símbolos.</p>
+    <p>16 grupos léxicos · 32 archivos JFLAP. Flecha de entrada: q0. Doble círculo: estado final. Color: estados activos. ε no consume un carácter. Desplaza el diagrama para recorrerlo; la tabla muestra todos los símbolos.</p>
+    <details><summary>Cómo se obtiene el AFD desde el AFND</summary><p>q0 del AFD = cierre ε({q0 del AFND}). Para cada símbolo se calcula cierre ε(mover(subconjunto, símbolo)). Un estado del AFD es final si su subconjunto contiene algún final del AFND. Las transiciones ausentes rechazan la cadena (estado pozo implícito). El AFD generado no tiene transiciones ε.</p><div class="tableWrap"><table><thead><tr><th>Estado AFD</th><th>Subconjunto AFND</th><th>Final</th></tr></thead><tbody>${spec.dfa.subsets.map((states, i) => `<tr><td>q${i}</td><td>{${states.map(s => 'q' + s).join(', ')}}</td><td>${spec.dfa.finals.includes(i) ? 'Sí' : 'No'}</td></tr>`).join('')}</tbody></table></div></details>
     <div class="machine-scroll">${machineGraph(machine)}</div>
     <label for="machineInput">Cadena para simular (sin el nombre del campo):</label>
     <div class="machine-controls"><input id="machineInput" maxlength="200" spellcheck="false"><button class="btn" id="machineReset">Reiniciar</button><button class="btn primary" id="machineStep">Siguiente carácter</button><button class="btn" id="machineFinish">Ver resultado</button></div>
@@ -143,6 +144,15 @@ function renderMachineExplorer(spec, kind) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('downloadOut').onclick = () => {
+    if (!last || last.stage !== 'valido') { alert('Solo se descargan traducciones de órdenes válidas.'); return; }
+    const sql = document.getElementById('format').value === 'sql';
+    const content = sql ? JSON.stringify({sql:last.sql, parameters:last.params}, null, 2) : last.json;
+    const blob = new Blob([content], {type:'application/json;charset=utf-8'});
+    const link = document.createElement('a'); link.href = URL.createObjectURL(blob);
+    link.download = sql ? 'orden_sql_parametrizado.json' : 'orden_mantenimiento.json';
+    link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
   editor.addEventListener('scroll', syncLineNumbers);
   new ResizeObserver(syncLineNumbers).observe(editor);
   document.getElementById('demoCase').onchange = event => {
@@ -166,3 +176,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('clearHistory').onclick = () => { validationHistory = []; persistHistory(); renderHistory(); };
   renderHistory();
 });
+
+function renderAttributes(attributes) {
+  const box = document.getElementById('semanticAttributes');
+  if (!attributes.length) { box.textContent = 'No se evaluaron atributos: la entrada debe superar léxico y sintaxis.'; return; }
+  box.innerHTML = '<table><thead><tr><th>Clase</th><th>Nodo.atributo</th><th>Valor calculado / recibido</th><th>Regla</th></tr></thead><tbody>' + attributes.map(a => `<tr><td>${esc(a.kind)}</td><td><code>${esc(a.node + '.' + a.attribute)}</code></td><td><code>${esc(JSON.stringify(a.value))}</code></td><td>${esc(a.rule)}</td></tr>`).join('') + '</tbody></table>';
+}

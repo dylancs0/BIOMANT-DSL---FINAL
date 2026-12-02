@@ -442,6 +442,7 @@ details.fold[open] summary{margin-bottom:8px}
     <button class="navBtn" data-view="result">C) Resultado y reporte</button>
     <button class="navBtn" data-view="internal">B) Proceso interno</button>
     <button class="navBtn" data-view="docs">Reglas y catálogos</button>
+    <a class="navLink" href="/revision-tips.html">Guía de exposición y revisión</a>
   </div>
 </header>
 
@@ -453,6 +454,8 @@ details.fold[open] summary{margin-bottom:8px}
       <span class="pill">Servicio ejemplo: UCI_ADULTOS</span>
     </div>
     <div class="sectionBody">
+      <p><b>Qué procesa BioMant-DSL:</b> una orden escrita en un lenguaje declarativo de mantenimiento. El lexer reconoce sus símbolos, el parser comprueba la estructura y la fase semántica verifica fechas, cronología y catálogos. Solo entonces se genera JSON o SQL parametrizado para un sistema de gestión.</p>
+      <p>El prototipo se ubica <b>antes del registro</b>. No ejecuta reparaciones ni escribe en una base hospitalaria. Es un validador y traductor de DSL a SQL, con serialización JSON; no genera código máquina. El flujo siguiente representa un caso hospitalario simulado en Lima.</p>
       <div class="process">
         <div class="proc"><strong>1. Reporte de falla</strong>Personal asistencial reporta el equipo con falla.</div>
         <div class="proc"><strong>2. Orden de trabajo</strong>Coordinador de Ing. Clínica redacta la orden y asigna técnico.</div>
@@ -575,6 +578,7 @@ details.fold[open] summary{margin-bottom:8px}
         <label style="display:inline-flex;align-items:center;gap:6px"><b>Formato:</b> <select id="format" class="select"><option value="json">JSON</option><option value="sql">SQL parametrizado</option></select></label>
         <button id="refreshOut" class="btn">Actualizar</button>
         <button id="copyOut" class="btn">Copiar salida</button>
+        <button id="downloadOut" class="btn">Descargar resultado</button>
         <button id="printBtn" class="btn purple">Guardar / Imprimir Reporte PDF</button>
       </div>
       <div class="outputGrid mt10">
@@ -626,7 +630,7 @@ details.fold[open] summary{margin-bottom:8px}
         </div>
 
         <details class="fold mt12" open>
-          <summary>Tabla de reglas léxicas (14 tipos de token agrupados)</summary>
+          <summary>Tabla de reglas léxicas (16 grupos: 14 de valores, palabras reservadas y delimitadores)</summary>
           <div id="lexRulesTable" class="tableWrap"><div class="status" style="margin:0;border:0">Cargando reglas léxicas...</div></div>
         </details>
 
@@ -644,6 +648,7 @@ details.fold[open] summary{margin-bottom:8px}
       </div>
 
       <div id="pane-syn" class="pane">
+        <p class="rule">La notación <code>[&lt;alarma&gt;]</code> abrevia una parte opcional (EBNF). En GLC puede escribirse <code>&lt;alarma_opcional&gt; ::= &lt;alarma&gt; | ε</code>. El archivo Lark tiene 20 reglas no terminales; sus 18 campos obligatorios no son los «18 tipos comunes» de gramáticas mencionados como ejemplos en las diapositivas.</p>
         <div class="grid2">
           <div>
             <div class="subTitle">Gramática libre de contexto G = (V, T, P, S)</div>
@@ -687,6 +692,8 @@ P:
       </div>
 
       <div id="pane-sem" class="pane">
+        <div class="rule"><b>Cómo se propagan los atributos</b><p>Heredados: el contexto entrega catálogos a los campos y el instante del reporte como mínimo de la orden. Sintetizados: cada comprobación produce un valor válido/inválido; la orden combina los resultados para decidir si se puede traducir. Un valor nulo indica que el instante del reporte no pudo calcularse.</p></div>
+        <div id="semanticAttributes" class="tableWrap mt12">Sin evaluación de atributos.</div>
         <div class="grid2">
           <div class="sem">
             <b>Reglas semánticas evaluadas</b>
@@ -751,7 +758,7 @@ P:
       </div>
       <div class="doc">
         <h3>Reporte PDF y archivos JFLAP</h3>
-        <p>Usa <b>Guardar / Imprimir Reporte PDF</b> en la pestaña Resultado para exportar la orden analizada, diagnóstico y traducción. Los 28 archivos <code>.jff</code> están en la carpeta <code>jflap/</code>.</p>
+        <p>Usa <b>Guardar / Imprimir Reporte PDF</b> en la pestaña Resultado para exportar la orden analizada, diagnóstico y traducción. Los 32 archivos <code>.jff</code> están en la carpeta <code>jflap/</code>. La prueba visual en la aplicación JFLAP es distinta de la simulación web.</p>
       </div>
     </div>
   </div>
@@ -927,6 +934,7 @@ function resetResults() {
   document.getElementById('syntaxTree').textContent = 'Sin árbol.';
   document.getElementById('semanticRulesBox').innerHTML = '<div class="status" style="margin:0">Sin análisis.</div>';
   document.getElementById('semanticTree').textContent = 'Sin análisis.';
+  document.getElementById('semanticAttributes').textContent = 'Sin evaluación de atributos.';
 }
 
 async function runAnalysis() {
@@ -965,6 +973,7 @@ async function runAnalysis() {
 
     renderErrorDetails(r.error_details);
     renderTokens(r.tokens);
+    renderAttributes(r.semantic_attributes || []);
 
     document.getElementById('derivation').textContent =
       r.derivation || (lexOk ? 'No generada por error sintáctico. Revisa los tokens en la pestaña 3.1.' : 'No ejecutado por error léxico.');
@@ -1034,6 +1043,7 @@ document.getElementById('copyOut').onclick = async () => {
   catch { alert('No se pudo copiar automáticamente.'); }
 };
 document.getElementById('printBtn').onclick = () => {
+  if (!last) { alert('Analiza una orden antes de generar el reporte.'); return; }
   document.getElementById('printTimestamp').textContent = 'Generado el ' + new Date().toLocaleString('es-PE');
   window.print();
 };
@@ -1064,7 +1074,7 @@ async function initAutomataAndRules() {
 
     const tok = document.getElementById('machineToken');
     const typ = document.getElementById('machineType');
-    Object.keys(all).forEach(k => tok.add(new Option(`${k} (${all[k].shared_by.join(', ')})`, k)));
+    Object.keys(all).forEach(k => tok.add(new Option(`${k} (${all[k].shared_by.length > 4 ? all[k].shared_by.length + ' tokens' : all[k].shared_by.join(', ')})`, k)));
 
     function displayMachine() {
       const spec = all[tok.value];

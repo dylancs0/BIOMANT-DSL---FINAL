@@ -86,7 +86,7 @@ class BioMantTests(unittest.TestCase):
     def test_automata_and_jff_artifacts(self):
         machines = build_all(export_jff=False)
         stored = json.loads(Path(__file__).with_name('automatas.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(machines), 14)
+        self.assertEqual(len(machines), 16)
         jflap_dir = Path(__file__).with_name('jflap')
         for token, spec in machines.items():
             self.assertTrue((jflap_dir / f'{token}_nfa.jff').exists())
@@ -103,6 +103,18 @@ class BioMantTests(unittest.TestCase):
                 self.assertEqual(sorted(int(s.attrib['id']) for s in states if s.find('final') is not None), machine['finals'])
                 edges = [(int(t.findtext('from')), t.findtext('read') or '', int(t.findtext('to'))) for t in xml.findall('automaton/transition')]
                 self.assertEqual(sorted(edges), sorted(tuple(e) for e in machine['edges']))
+            self.assertFalse(any(not symbol for _, symbol, _ in spec['dfa']['edges']))
+            self.assertEqual(len(spec['dfa']['subsets']), spec['dfa']['states'])
+
+    def test_semantic_attributes(self):
+        for text, expected in [(SAMPLE, True), (SAMPLE.replace('HORA 10:05', 'HORA 09:20'), False), (SAMPLE.replace('PER-103', 'PER-999'), False)]:
+            result = analyze(text)
+            attributes = {(a['node'], a['attribute']): a for a in result['semantic_attributes']}
+            self.assertEqual(attributes['orden', 'valida']['value'], expected)
+            self.assertEqual(attributes['fecha_hora_orden', 'minimo']['value'], '2026-11-26 09:35:00')
+            self.assertIn('PER-103', attributes['reportante', 'catalogo']['value'])
+        invalid = analyze(SAMPLE.replace('FECHA_REPORTE 2026-11-26', 'FECHA_REPORTE 2026-02-30'))
+        self.assertIsNone(next(a['value'] for a in invalid['semantic_attributes'] if a['attribute'] == 'minimo'))
 
 
 if __name__ == '__main__':

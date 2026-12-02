@@ -256,6 +256,7 @@ def analyze(text):
         'derivation': '',
         'ast': None,
         'semantic_rules': [],
+        'semantic_attributes': [],
         'json': '',
         'sql': '',
         'params': [],
@@ -339,6 +340,8 @@ def analyze(text):
 
     rules = []
     checks = {}
+    # Context inherited by field checks from the order's validation environment.
+    context = {'equipos': EQUIPOS, 'tecnicos': TECNICOS, 'reportantes': REPORTANTES_CATALOGO}
 
     def add_rule(rule_id, field, label, ok, cause=''):
         rules.append({
@@ -416,10 +419,11 @@ def analyze(text):
             f"La hora de orden {d['hora']} no es válida en formato de 24 horas.",
         )
 
+    context['reporte_minimo'] = datetime.combine(f_rep, h_rep) if f_rep and h_rep else None
     if f_rep and h_rep and f_ord and h_ord:
         dt_rep = datetime.combine(f_rep, h_rep)
         dt_ord = datetime.combine(f_ord, h_ord)
-        chron_ok = dt_ord >= dt_rep
+        chron_ok = dt_ord >= context['reporte_minimo']
         checks['cronologia'] = chron_ok
         add_rule(
             'cronologia_reporte_orden',
@@ -443,7 +447,7 @@ def analyze(text):
             'detail': 'No evaluable por fecha u hora inválida.',
         })
 
-    eq_ok = d['equipo'] in EQUIPOS
+    eq_ok = d['equipo'] in context['equipos']
     checks['equipo'] = eq_ok
     add_rule(
         'equipo_en_catalogo',
@@ -453,7 +457,7 @@ def analyze(text):
         '' if eq_ok else f"El equipo {d['equipo']} no existe en el catálogo simulado.",
     )
 
-    tec_ok = d['tecnico'] in TECNICOS
+    tec_ok = d['tecnico'] in context['tecnicos']
     checks['tecnico'] = tec_ok
     add_rule(
         'tecnico_en_catalogo',
@@ -463,7 +467,7 @@ def analyze(text):
         '' if tec_ok else f"El técnico {d['tecnico']} no existe en el catálogo simulado.",
     )
 
-    rep_ok = d['reportante'] in REPORTANTES_CATALOGO
+    rep_ok = d['reportante'] in context['reportantes']
     checks['reportante'] = rep_ok
     add_rule(
         'reportante_en_catalogo',
@@ -473,6 +477,19 @@ def analyze(text):
         '' if rep_ok else f"El reportante {d['reportante']} no existe en el catálogo simulado.",
     )
     r['semantic_rules'] = rules
+    attributes = []
+    for field, catalog in [('equipo', 'equipos'), ('tecnico', 'tecnicos'), ('reportante', 'reportantes')]:
+        attributes.append({'kind': 'Heredado', 'node': field, 'attribute': 'catalogo',
+                           'value': sorted(context[catalog]), 'rule': 'El contexto de la orden entrega el catálogo al campo.'})
+    attributes.append({'kind': 'Heredado', 'node': 'fecha_hora_orden', 'attribute': 'minimo',
+                       'value': context['reporte_minimo'].isoformat(' ') if context['reporte_minimo'] else None,
+                       'rule': 'El instante sintetizado por el reporte se transmite como límite mínimo a la orden.'})
+    for field, ok in checks.items():
+        attributes.append({'kind': 'Sintetizado', 'node': field, 'attribute': 'valido', 'value': ok,
+                           'rule': 'Resultado de validar el valor del campo o la relación cronológica.'})
+    attributes.append({'kind': 'Sintetizado', 'node': 'orden', 'attribute': 'valida',
+                       'value': not r['errors'], 'rule': 'Conjunción de las reglas semánticas; solo true habilita la traducción.'})
+    r['semantic_attributes'] = attributes
 
     solicitud_keys = (
         'solicitud',
@@ -498,6 +515,11 @@ def analyze(text):
     r['ast'] = {
         'label': f"ORDEN_MANTENIMIENTO | válida = {str(not r['errors']).lower()}",
         'children': [
+            {
+                'label': 'ATRIBUTOS HEREDADOS (contexto hacia los campos)',
+                'children': [{'label': f"{a['node']}.{a['attribute']} = {json.dumps(a['value'], ensure_ascii=False)}", 'children': []}
+                             for a in attributes if a['kind'] == 'Heredado'],
+            },
             {
                 'label': 'DATOS_SOLICITUD',
                 'children': [ast_field_node(k) for k in solicitud_keys if k != 'alarma' or d[k] is not None],

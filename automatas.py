@@ -2,6 +2,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 import json
 import string
+import re
 import xml.etree.ElementTree as ET
 
 DIGITS = string.digits
@@ -53,7 +54,8 @@ def subset_determinize(n_states, finals, edges):
 
     return {
         'nfa': {'states': n_states, 'finals': sorted(finals_set), 'edges': edges},
-        'dfa': {'states': len(ids), 'finals': sorted(dfa_finals), 'edges': dfa_edges},
+        'dfa': {'states': len(ids), 'finals': sorted(dfa_finals), 'edges': dfa_edges,
+                'subsets': [sorted(subset) for subset in ids]},
     }
 
 
@@ -257,6 +259,25 @@ TOKEN_SPECS = [
         'invalid': ['TEC-14', 'TEC-A14'],
     },
 ]
+
+
+# Fixed tokens are grouped for teaching; Lark keeps each KW_* and brace distinct.
+KEYWORDS = re.findall(r'^KW_[A-Z_]+\.2: /([A-Z_]+)', Path(__file__).with_name('biomant.lark').read_text(encoding='utf-8'), re.M)
+TOKEN_SPECS.extend([
+    {
+        'token': 'PALABRAS_RESERVADAS', 'shared_by': ['KW_' + word for word in KEYWORDS],
+        'example': 'FECHA_REPORTE', 'regex': '(' + '|'.join(KEYWORDS) + ')',
+        'set_notation': '{' + ', '.join(KEYWORDS) + '}',
+        'builder': lambda: make_branches([list(word) for word in KEYWORDS]),
+        'valid': KEYWORDS, 'invalid': ['equipo', 'FECHA_EXTRA', 'OTX'],
+    },
+    {
+        'token': 'DELIMITADORES', 'shared_by': ['LBRACE', 'RBRACE'],
+        'example': '{', 'regex': r'[{}]', 'set_notation': '{"{", "}"}',
+        'builder': lambda: make_branches([list('{'), list('}')]),
+        'valid': ['{', '}'], 'invalid': ['[', ']', '{}'],
+    },
+])
 
 
 def accepts(machine, text):
