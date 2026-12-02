@@ -3,6 +3,17 @@ from pathlib import Path
 import os,json
 from engine import analyze
 class Handler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        # Deployment bundles can preserve the same mtime across releases.
+        # Do not let that timestamp validate an older HTML/JS/CSS response.
+        if 'If-Modified-Since' in self.headers:
+            del self.headers['If-Modified-Since']
+        return super().send_head()
+
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def do_POST(self):
         # Vercel rewrites /analyze to /api/analyze; accept both entry paths.
         if self.path not in ('/analyze', '/api/analyze'): self.send_error(404);return
