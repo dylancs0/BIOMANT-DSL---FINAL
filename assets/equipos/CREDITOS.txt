@@ -1,0 +1,24 @@
+Fotografías de referencia para el catálogo simulado BioMant-DSL.
+Las imágenes no identifican activos reales del proyecto ni implican aval de sus autores.
+Se distribuyen versiones reducidas de Wikimedia Commons, sin retoques.
+
+ventilador.jpg
+Título: Medical ventilator 001.jpg
+Autor: أمين
+Fuente: https://commons.wikimedia.org/wiki/File:Medical_ventilator_001.jpg
+Licencia: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+Esta fotografía conserva su licencia CC BY-SA 4.0.
+
+monitor.jpg
+Título: Vital signs monitor display.jpg
+Autor: Petty Officer 1st Class James Stenberg / U.S. Navy
+Fuente: https://commons.wikimedia.org/wiki/File:Vital_signs_monitor_display.jpg
+Dominio público (obra del gobierno federal de Estados Unidos).
+La pantalla corresponde a una simulación.
+
+bomba-infusion.jpg
+Título: Infuuspomp.jpg
+Autor: Harmid
+Fuente: https://commons.wikimedia.org/wiki/File:Infuuspomp.jpg
+Dominio público, declarado por el autor.
