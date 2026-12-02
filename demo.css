@@ -12,7 +12,6 @@
 .history-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:8px 0}
 .history-row span{overflow-wrap:anywhere}.workspace>*,.card{min-width:0}
 @media print{.machine-controls,#historyList,#clearHistory{display:none!important}}
-.navLink{color:white;padding:7px 14px;text-decoration:none;font-weight:600;border-radius:6px}.navLink:hover{background:rgba(255,255,255,.14)}
 @media print{
   @page{size:A4;margin:15mm}
   header{display:none}

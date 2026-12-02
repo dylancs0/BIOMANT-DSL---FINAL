@@ -19,7 +19,6 @@ Archivos principales:
 -biomant.lark: gramática del lenguaje.
 -automatas.py y automatas.json: autómatas y transiciones.
 -jflap/: 32 archivos .jff (16 AFND y 16 AFD: 14 grupos de valores, palabras reservadas y delimitadores).
--revision-tips.html: contraste de las 23 diapositivas docentes y del informe, correcciones y guion de exposición.
 -api/analyze.py y vercel.json: soporte serverless para Vercel.
 -test_biomant.py: pruebas de aceptación y regresión.
 -resultados.json: resultados obtenidos.
